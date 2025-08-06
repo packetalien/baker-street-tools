@@ -1,0 +1,534 @@
+2025-08-04 09:18:33,330 - INFO - Baker Street Library Architecture Test
+2025-08-04 09:18:33,330 - INFO - =====================================
+2025-08-04 09:18:33,330 - INFO - 
+==================================================
+2025-08-04 09:18:33,331 - INFO - Running: Event Bus
+2025-08-04 09:18:33,331 - INFO - ==================================================
+2025-08-04 09:18:33,331 - INFO - === Testing Event Bus ===
+2025-08-04 09:18:33,332 - INFO - Subscribed test_callback to test_event
+2025-08-04 09:18:33,332 - INFO - Subscribed test_callback to traffic_event
+2025-08-04 09:18:33,333 - INFO - Received event: test_event - {'message': 'Hello World', 'count': 1}
+2025-08-04 09:18:33,333 - INFO - Received event: traffic_event - {'source': 'test', 'type': 'syslog'}
+2025-08-04 09:18:33,333 - INFO - Received event: test_event - {'message': 'Goodbye', 'count': 2}
+2025-08-04 09:18:33,334 - INFO - Events received: 3
+2025-08-04 09:18:33,334 - INFO - Event history: 3
+2025-08-04 09:18:33,334 - INFO - Test events: 2
+2025-08-04 09:18:33,334 - INFO - [SUCCESS] Event Bus completed
+2025-08-04 09:18:33,334 - INFO - 
+==================================================
+2025-08-04 09:18:33,334 - INFO - Running: Configuration Manager
+2025-08-04 09:18:33,335 - INFO - ==================================================
+2025-08-04 09:18:33,335 - INFO - === Testing Configuration Manager ===
+2025-08-04 09:18:33,335 - INFO - Loaded config: {'enabled': True, 'interval': 60, 'servers': ['server1', 'server2']}
+2025-08-04 09:18:33,335 - INFO - Updated config for test_component
+2025-08-04 09:18:33,336 - INFO - Updated config: {'enabled': False, 'interval': 60, 'servers': ['server1', 'server2']}
+2025-08-04 09:18:33,336 - INFO - [SUCCESS] Configuration Manager completed
+2025-08-04 09:18:33,336 - INFO - 
+==================================================
+2025-08-04 09:18:33,336 - INFO - Running: Data Manager
+2025-08-04 09:18:33,336 - INFO - ==================================================
+2025-08-04 09:18:33,337 - INFO - === Testing Data Manager ===
+2025-08-04 09:18:33,337 - INFO - Registered loader for test
+2025-08-04 09:18:33,337 - INFO - Loaded test data: test_file.json
+2025-08-04 09:18:33,337 - INFO - Loaded data: {'test_data': 'value', 'count': 42}
+2025-08-04 09:18:33,337 - INFO - Cached data: {'test_data': 'value', 'count': 42}
+2025-08-04 09:18:33,337 - INFO - [SUCCESS] Data Manager completed
+2025-08-04 09:18:33,337 - INFO - 
+==================================================
+2025-08-04 09:18:33,338 - INFO - Running: Component Lifecycle
+2025-08-04 09:18:33,338 - INFO - ==================================================
+2025-08-04 09:18:33,338 - INFO - === Testing Component Lifecycle ===
+2025-08-04 09:18:33,338 - INFO - Initialized test_component
+2025-08-04 09:18:33,338 - INFO - Started test_component
+2025-08-04 09:18:33,338 - INFO - Component status: {'name': 'test_component', 'initialized': True, 'started': True}
+2025-08-04 09:18:33,338 - INFO - Stopped test_component
+2025-08-04 09:18:33,339 - INFO - [SUCCESS] Component Lifecycle completed
+2025-08-04 09:18:33,339 - INFO - 
+==================================================
+2025-08-04 09:18:33,339 - INFO - Running: Traffic Generators
+2025-08-04 09:18:33,339 - INFO - ==================================================
+2025-08-04 09:18:33,339 - INFO - === Testing Traffic Generators ===
+2025-08-04 09:18:33,340 - INFO - Registered loader for json
+2025-08-04 09:18:33,340 - INFO - Registered loader for yaml
+2025-08-04 09:18:33,340 - INFO - Registered loader for yml
+2025-08-04 09:18:33,340 - INFO - Initialized Baker Street Library
+2025-08-04 09:18:33,340 - INFO - Initialized NTP Synchronizer with primary server: pool.ntp.org
+2025-08-04 09:18:33,341 - INFO - Initialized Time Coordinator
+2025-08-04 09:18:33,341 - INFO - Started NTP synchronization thread
+2025-08-04 09:18:33,342 - INFO - Started time synchronization
+2025-08-04 09:18:33,342 - INFO - Set time coordinator
+2025-08-04 09:18:33,342 - INFO - Initializing all components...
+2025-08-04 09:18:33,342 - ERROR - Failed to initialize syslog_generator: 'NoneType' object has no attribute 'get_config'
+2025-08-04 09:18:33,342 - ERROR - Failed to initialize syslog_generator
+2025-08-04 09:18:33,343 - ERROR - Failed to initialize generators
+2025-08-04 09:18:33,343 - ERROR - [FAILED] Traffic Generators failed
+2025-08-04 09:18:33,343 - INFO - 
+==================================================
+2025-08-04 09:18:33,343 - INFO - Running: Orchestrator
+2025-08-04 09:18:33,343 - INFO - ==================================================
+2025-08-04 09:18:33,344 - INFO - === Testing Traffic Orchestrator ===
+2025-08-04 09:18:33,344 - INFO - Registered loader for json
+2025-08-04 09:18:33,344 - INFO - Registered loader for yaml
+2025-08-04 09:18:33,344 - INFO - Registered loader for yml
+2025-08-04 09:18:33,344 - INFO - Initialized Baker Street Library
+2025-08-04 09:18:33,344 - INFO - Initialized NTP Synchronizer with primary server: pool.ntp.org
+2025-08-04 09:18:33,345 - INFO - Initialized Time Coordinator
+2025-08-04 09:18:33,345 - INFO - Started NTP synchronization thread
+2025-08-04 09:18:33,345 - INFO - Started time synchronization
+2025-08-04 09:18:33,345 - INFO - Set time coordinator
+2025-08-04 09:18:33,345 - INFO - Registered generator: syslog_generator
+2025-08-04 09:18:33,346 - INFO - Registered generator: web_generator
+2025-08-04 09:18:33,346 - ERROR - Failed to initialize syslog_generator: 'NoneType' object has no attribute 'get_config'
+2025-08-04 09:18:33,346 - ERROR - Failed to initialize generator: syslog_generator
+2025-08-04 09:18:33,346 - ERROR - Orchestrator initialization failed
+2025-08-04 09:18:33,346 - ERROR - [FAILED] Orchestrator failed
+2025-08-04 09:18:33,346 - INFO - 
+==================================================
+2025-08-04 09:18:33,347 - INFO - Running: Library Integration
+2025-08-04 09:18:33,347 - INFO - ==================================================
+2025-08-04 09:18:33,347 - INFO - === Testing Library Integration ===
+2025-08-04 09:18:33,347 - INFO - Registered loader for json
+2025-08-04 09:18:33,347 - INFO - Registered loader for yaml
+2025-08-04 09:18:33,347 - INFO - Registered loader for yml
+2025-08-04 09:18:33,347 - INFO - Initialized Baker Street Library
+2025-08-04 09:18:33,348 - INFO - Initialized NTP Synchronizer with primary server: pool.ntp.org
+2025-08-04 09:18:33,348 - INFO - Initialized Time Coordinator
+2025-08-04 09:18:33,348 - INFO - Started NTP synchronization thread
+2025-08-04 09:18:33,348 - INFO - Started time synchronization
+2025-08-04 09:18:33,348 - INFO - Set time coordinator
+2025-08-04 09:18:33,349 - INFO - Registered generator: syslog_generator
+2025-08-04 09:18:33,349 - INFO - Registered generator: web_generator
+2025-08-04 09:18:33,349 - INFO - Initializing all components...
+2025-08-04 09:18:33,349 - ERROR - Failed to initialize syslog_generator: 'NoneType' object has no attribute 'get_config'
+2025-08-04 09:18:33,349 - ERROR - Failed to initialize syslog_generator
+2025-08-04 09:18:33,350 - ERROR - Library initialization failed
+2025-08-04 09:18:33,350 - ERROR - [FAILED] Library Integration failed
+2025-08-04 09:18:33,350 - INFO - 
+==================================================
+2025-08-04 09:18:33,350 - INFO - Test Summary
+2025-08-04 09:18:33,351 - INFO - ==================================================
+2025-08-04 09:18:33,351 - INFO -   Event Bus: PASSED
+2025-08-04 09:18:33,351 - INFO -   Configuration Manager: PASSED
+2025-08-04 09:18:33,351 - INFO -   Data Manager: PASSED
+2025-08-04 09:18:33,351 - INFO -   Component Lifecycle: PASSED
+2025-08-04 09:18:33,352 - INFO -   Traffic Generators: FAILED
+2025-08-04 09:18:33,352 - INFO -   Orchestrator: FAILED
+2025-08-04 09:18:33,352 - INFO -   Library Integration: FAILED
+2025-08-04 09:18:33,352 - INFO - 
+Overall: 4/7 tests passed
+2025-08-04 09:18:33,352 - ERROR - [FAILED] 3 tests failed
+2025-08-04 09:19:25,380 - INFO - Baker Street Library Architecture Test
+2025-08-04 09:19:25,380 - INFO - =====================================
+2025-08-04 09:19:25,380 - INFO - 
+==================================================
+2025-08-04 09:19:25,381 - INFO - Running: Event Bus
+2025-08-04 09:19:25,381 - INFO - ==================================================
+2025-08-04 09:19:25,381 - INFO - === Testing Event Bus ===
+2025-08-04 09:19:25,382 - INFO - Subscribed test_callback to test_event
+2025-08-04 09:19:25,382 - INFO - Subscribed test_callback to traffic_event
+2025-08-04 09:19:25,382 - INFO - Received event: test_event - {'message': 'Hello World', 'count': 1}
+2025-08-04 09:19:25,383 - INFO - Received event: traffic_event - {'source': 'test', 'type': 'syslog'}
+2025-08-04 09:19:25,383 - INFO - Received event: test_event - {'message': 'Goodbye', 'count': 2}
+2025-08-04 09:19:25,384 - INFO - Events received: 3
+2025-08-04 09:19:25,384 - INFO - Event history: 3
+2025-08-04 09:19:25,384 - INFO - Test events: 2
+2025-08-04 09:19:25,385 - INFO - [SUCCESS] Event Bus completed
+2025-08-04 09:19:25,385 - INFO - 
+==================================================
+2025-08-04 09:19:25,385 - INFO - Running: Configuration Manager
+2025-08-04 09:19:25,385 - INFO - ==================================================
+2025-08-04 09:19:25,386 - INFO - === Testing Configuration Manager ===
+2025-08-04 09:19:25,386 - INFO - Loaded config: {'enabled': True, 'interval': 60, 'servers': ['server1', 'server2']}
+2025-08-04 09:19:25,386 - INFO - Updated config for test_component
+2025-08-04 09:19:25,386 - INFO - Updated config: {'enabled': False, 'interval': 60, 'servers': ['server1', 'server2']}
+2025-08-04 09:19:25,387 - INFO - [SUCCESS] Configuration Manager completed
+2025-08-04 09:19:25,387 - INFO - 
+==================================================
+2025-08-04 09:19:25,387 - INFO - Running: Data Manager
+2025-08-04 09:19:25,387 - INFO - ==================================================
+2025-08-04 09:19:25,387 - INFO - === Testing Data Manager ===
+2025-08-04 09:19:25,388 - INFO - Registered loader for test
+2025-08-04 09:19:25,389 - INFO - Loaded test data: test_file.json
+2025-08-04 09:19:25,389 - INFO - Loaded data: {'test_data': 'value', 'count': 42}
+2025-08-04 09:19:25,389 - INFO - Cached data: {'test_data': 'value', 'count': 42}
+2025-08-04 09:19:25,389 - INFO - [SUCCESS] Data Manager completed
+2025-08-04 09:19:25,389 - INFO - 
+==================================================
+2025-08-04 09:19:25,389 - INFO - Running: Component Lifecycle
+2025-08-04 09:19:25,390 - INFO - ==================================================
+2025-08-04 09:19:25,390 - INFO - === Testing Component Lifecycle ===
+2025-08-04 09:19:25,391 - INFO - Initialized test_component
+2025-08-04 09:19:25,391 - INFO - Started test_component
+2025-08-04 09:19:25,391 - INFO - Component status: {'name': 'test_component', 'initialized': True, 'started': True}
+2025-08-04 09:19:25,392 - INFO - Stopped test_component
+2025-08-04 09:19:25,392 - INFO - [SUCCESS] Component Lifecycle completed
+2025-08-04 09:19:25,392 - INFO - 
+==================================================
+2025-08-04 09:19:25,392 - INFO - Running: Traffic Generators
+2025-08-04 09:19:25,392 - INFO - ==================================================
+2025-08-04 09:19:25,393 - INFO - === Testing Traffic Generators ===
+2025-08-04 09:19:25,393 - INFO - Registered loader for json
+2025-08-04 09:19:25,393 - INFO - Registered loader for yaml
+2025-08-04 09:19:25,393 - INFO - Registered loader for yml
+2025-08-04 09:19:25,393 - INFO - Initialized Baker Street Library
+2025-08-04 09:19:25,394 - INFO - Initialized NTP Synchronizer with primary server: pool.ntp.org
+2025-08-04 09:19:25,394 - INFO - Initialized Time Coordinator
+2025-08-04 09:19:25,395 - INFO - Started NTP synchronization thread
+2025-08-04 09:19:25,395 - INFO - Started time synchronization
+2025-08-04 09:19:25,395 - INFO - Set time coordinator
+2025-08-04 09:19:25,395 - INFO - Initializing all components...
+2025-08-04 09:19:25,395 - ERROR - Failed to initialize syslog_generator: 'DataManager' object has no attribute 'get_config'
+2025-08-04 09:19:25,395 - ERROR - Failed to initialize syslog_generator
+2025-08-04 09:19:25,396 - ERROR - Failed to initialize generators
+2025-08-04 09:19:25,396 - ERROR - [FAILED] Traffic Generators failed
+2025-08-04 09:19:25,396 - INFO - 
+==================================================
+2025-08-04 09:19:25,396 - INFO - Running: Orchestrator
+2025-08-04 09:19:25,396 - INFO - ==================================================
+2025-08-04 09:19:25,396 - INFO - === Testing Traffic Orchestrator ===
+2025-08-04 09:19:25,397 - INFO - Registered loader for json
+2025-08-04 09:19:25,397 - INFO - Registered loader for yaml
+2025-08-04 09:19:25,397 - INFO - Registered loader for yml
+2025-08-04 09:19:25,398 - INFO - Initialized Baker Street Library
+2025-08-04 09:19:25,398 - INFO - Initialized NTP Synchronizer with primary server: pool.ntp.org
+2025-08-04 09:19:25,398 - INFO - Initialized Time Coordinator
+2025-08-04 09:19:25,399 - INFO - Started NTP synchronization thread
+2025-08-04 09:19:25,399 - INFO - Started time synchronization
+2025-08-04 09:19:25,399 - INFO - Set time coordinator
+2025-08-04 09:19:25,399 - ERROR - [FAILED] Orchestrator failed with exception: 'TrafficOrchestrator' object has no attribute 'data_manager'
+2025-08-04 09:19:25,400 - INFO - 
+==================================================
+2025-08-04 09:19:25,400 - INFO - Running: Library Integration
+2025-08-04 09:19:25,401 - INFO - ==================================================
+2025-08-04 09:19:25,401 - INFO - === Testing Library Integration ===
+2025-08-04 09:19:25,401 - INFO - Registered loader for json
+2025-08-04 09:19:25,401 - INFO - Registered loader for yaml
+2025-08-04 09:19:25,401 - INFO - Registered loader for yml
+2025-08-04 09:19:25,402 - INFO - Initialized Baker Street Library
+2025-08-04 09:19:25,402 - INFO - Initialized NTP Synchronizer with primary server: pool.ntp.org
+2025-08-04 09:19:25,402 - INFO - Initialized Time Coordinator
+2025-08-04 09:19:25,402 - INFO - Started NTP synchronization thread
+2025-08-04 09:19:25,403 - INFO - Started time synchronization
+2025-08-04 09:19:25,403 - INFO - Set time coordinator
+2025-08-04 09:19:25,403 - ERROR - [FAILED] Library Integration failed with exception: 'TrafficOrchestrator' object has no attribute 'data_manager'
+2025-08-04 09:19:25,403 - INFO - 
+==================================================
+2025-08-04 09:19:25,403 - INFO - Test Summary
+2025-08-04 09:19:25,404 - INFO - ==================================================
+2025-08-04 09:19:25,404 - INFO -   Event Bus: PASSED
+2025-08-04 09:19:25,404 - INFO -   Configuration Manager: PASSED
+2025-08-04 09:19:25,404 - INFO -   Data Manager: PASSED
+2025-08-04 09:19:25,404 - INFO -   Component Lifecycle: PASSED
+2025-08-04 09:19:25,405 - INFO -   Traffic Generators: FAILED
+2025-08-04 09:19:25,405 - INFO -   Orchestrator: FAILED
+2025-08-04 09:19:25,405 - INFO -   Library Integration: FAILED
+2025-08-04 09:19:25,405 - INFO - 
+Overall: 4/7 tests passed
+2025-08-04 09:19:25,406 - ERROR - [FAILED] 3 tests failed
+2025-08-04 09:19:41,989 - INFO - Baker Street Library Architecture Test
+2025-08-04 09:19:41,990 - INFO - =====================================
+2025-08-04 09:19:41,990 - INFO - 
+==================================================
+2025-08-04 09:19:41,990 - INFO - Running: Event Bus
+2025-08-04 09:19:41,991 - INFO - ==================================================
+2025-08-04 09:19:41,991 - INFO - === Testing Event Bus ===
+2025-08-04 09:19:41,991 - INFO - Subscribed test_callback to test_event
+2025-08-04 09:19:41,991 - INFO - Subscribed test_callback to traffic_event
+2025-08-04 09:19:41,992 - INFO - Received event: test_event - {'message': 'Hello World', 'count': 1}
+2025-08-04 09:19:41,992 - INFO - Received event: traffic_event - {'source': 'test', 'type': 'syslog'}
+2025-08-04 09:19:41,992 - INFO - Received event: test_event - {'message': 'Goodbye', 'count': 2}
+2025-08-04 09:19:41,992 - INFO - Events received: 3
+2025-08-04 09:19:41,992 - INFO - Event history: 3
+2025-08-04 09:19:41,992 - INFO - Test events: 2
+2025-08-04 09:19:41,993 - INFO - [SUCCESS] Event Bus completed
+2025-08-04 09:19:41,993 - INFO - 
+==================================================
+2025-08-04 09:19:41,993 - INFO - Running: Configuration Manager
+2025-08-04 09:19:41,993 - INFO - ==================================================
+2025-08-04 09:19:41,993 - INFO - === Testing Configuration Manager ===
+2025-08-04 09:19:41,994 - INFO - Loaded config: {'enabled': True, 'interval': 60, 'servers': ['server1', 'server2']}
+2025-08-04 09:19:41,994 - INFO - Updated config for test_component
+2025-08-04 09:19:41,994 - INFO - Updated config: {'enabled': False, 'interval': 60, 'servers': ['server1', 'server2']}
+2025-08-04 09:19:41,994 - INFO - [SUCCESS] Configuration Manager completed
+2025-08-04 09:19:41,994 - INFO - 
+==================================================
+2025-08-04 09:19:41,995 - INFO - Running: Data Manager
+2025-08-04 09:19:41,995 - INFO - ==================================================
+2025-08-04 09:19:41,995 - INFO - === Testing Data Manager ===
+2025-08-04 09:19:41,995 - INFO - Registered loader for test
+2025-08-04 09:19:41,995 - INFO - Loaded test data: test_file.json
+2025-08-04 09:19:41,996 - INFO - Loaded data: {'test_data': 'value', 'count': 42}
+2025-08-04 09:19:41,996 - INFO - Cached data: {'test_data': 'value', 'count': 42}
+2025-08-04 09:19:41,996 - INFO - [SUCCESS] Data Manager completed
+2025-08-04 09:19:41,996 - INFO - 
+==================================================
+2025-08-04 09:19:41,996 - INFO - Running: Component Lifecycle
+2025-08-04 09:19:41,997 - INFO - ==================================================
+2025-08-04 09:19:41,997 - INFO - === Testing Component Lifecycle ===
+2025-08-04 09:19:41,997 - INFO - Initialized test_component
+2025-08-04 09:19:41,997 - INFO - Started test_component
+2025-08-04 09:19:41,997 - INFO - Component status: {'name': 'test_component', 'initialized': True, 'started': True}
+2025-08-04 09:19:41,998 - INFO - Stopped test_component
+2025-08-04 09:19:41,998 - INFO - [SUCCESS] Component Lifecycle completed
+2025-08-04 09:19:41,998 - INFO - 
+==================================================
+2025-08-04 09:19:41,998 - INFO - Running: Traffic Generators
+2025-08-04 09:19:41,999 - INFO - ==================================================
+2025-08-04 09:19:41,999 - INFO - === Testing Traffic Generators ===
+2025-08-04 09:19:42,000 - INFO - Registered loader for json
+2025-08-04 09:19:42,000 - INFO - Registered loader for yaml
+2025-08-04 09:19:42,000 - INFO - Registered loader for yml
+2025-08-04 09:19:42,000 - INFO - Initialized Baker Street Library
+2025-08-04 09:19:42,001 - INFO - Initialized NTP Synchronizer with primary server: pool.ntp.org
+2025-08-04 09:19:42,001 - INFO - Initialized Time Coordinator
+2025-08-04 09:19:42,002 - INFO - Started NTP synchronization thread
+2025-08-04 09:19:42,002 - INFO - Started time synchronization
+2025-08-04 09:19:42,002 - INFO - Set time coordinator
+2025-08-04 09:19:42,002 - INFO - Initializing all components...
+2025-08-04 09:19:42,003 - WARNING - Could not load vendor config: No loader registered for vendors
+2025-08-04 09:19:42,003 - INFO - Using default vendor configurations
+2025-08-04 09:19:42,003 - INFO - Initialized syslog_generator
+2025-08-04 09:19:42,003 - WARNING - Could not load web traffic data: No loader registered for patterns
+2025-08-04 09:19:42,003 - INFO - Using default web traffic patterns
+2025-08-04 09:19:42,004 - INFO - Initialized web_generator
+2025-08-04 09:19:42,004 - INFO - All components initialized successfully
+2025-08-04 09:19:42,050 - INFO - NTP sync successful with pool.ntp.org: offset=3963305992.872s, quality=poor
+2025-08-04 09:19:42,051 - INFO - Library status: {'components': {'syslog_generator': {'name': 'syslog_generator', 'initialized': True, 'generation_count': 0, 'last_generation': None, 'config': {}}, 'web_generator': {'name': 'web_generator', 'initialized': True, 'generation_count': 0, 'last_generation': None, 'config': {}}}, 'component_count': 2, 'event_bus': {'subscriber_count': 0, 'event_history_count': 0}, 'time_coordinator': {'ntp_status': {'is_synchronized': False, 'is_healthy': False, 'last_sync': None, 'current_offset': 0.0, 'server_used': '', 'sync_quality': 'unknown', 'error_count': 0, 'synchronized_time': '2151-03-08T23:39:34.923176'}, 'component_count': 0, 'components': {}, 'overall_healthy': False}}
+2025-08-04 09:19:42,051 - INFO - Generated 3 syslog events
+2025-08-04 09:19:42,051 - INFO - Generated 0 web events
+2025-08-04 09:19:42,052 - INFO - Stopping all components...
+2025-08-04 09:19:42,052 - INFO - Stopped syslog generation
+2025-08-04 09:19:42,052 - INFO - Stopped syslog_generator
+2025-08-04 09:19:42,052 - INFO - Stopped web traffic generation
+2025-08-04 09:19:42,052 - INFO - Stopped web_generator
+2025-08-04 09:19:42,053 - INFO - All components stopped successfully
+2025-08-04 09:19:42,053 - INFO - [SUCCESS] Traffic Generators completed
+2025-08-04 09:19:42,053 - INFO - 
+==================================================
+2025-08-04 09:19:42,053 - INFO - Running: Orchestrator
+2025-08-04 09:19:42,053 - INFO - ==================================================
+2025-08-04 09:19:42,053 - INFO - === Testing Traffic Orchestrator ===
+2025-08-04 09:19:42,054 - INFO - Registered loader for json
+2025-08-04 09:19:42,054 - INFO - Registered loader for yaml
+2025-08-04 09:19:42,054 - INFO - Registered loader for yml
+2025-08-04 09:19:42,054 - INFO - Initialized Baker Street Library
+2025-08-04 09:19:42,054 - INFO - Initialized NTP Synchronizer with primary server: pool.ntp.org
+2025-08-04 09:19:42,055 - INFO - Initialized Time Coordinator
+2025-08-04 09:19:42,055 - INFO - Started NTP synchronization thread
+2025-08-04 09:19:42,055 - INFO - Started time synchronization
+2025-08-04 09:19:42,055 - INFO - Set time coordinator
+2025-08-04 09:19:42,056 - ERROR - [FAILED] Orchestrator failed with exception: 'TrafficOrchestrator' object has no attribute 'data_manager'
+2025-08-04 09:19:42,056 - INFO - 
+==================================================
+2025-08-04 09:19:42,056 - INFO - Running: Library Integration
+2025-08-04 09:19:42,056 - INFO - ==================================================
+2025-08-04 09:19:42,056 - INFO - === Testing Library Integration ===
+2025-08-04 09:19:42,056 - INFO - Registered loader for json
+2025-08-04 09:19:42,057 - INFO - Registered loader for yaml
+2025-08-04 09:19:42,057 - INFO - Registered loader for yml
+2025-08-04 09:19:42,057 - INFO - Initialized Baker Street Library
+2025-08-04 09:19:42,057 - INFO - Initialized NTP Synchronizer with primary server: pool.ntp.org
+2025-08-04 09:19:42,057 - INFO - Initialized Time Coordinator
+2025-08-04 09:19:42,057 - INFO - Started NTP synchronization thread
+2025-08-04 09:19:42,058 - INFO - Started time synchronization
+2025-08-04 09:19:42,058 - INFO - Set time coordinator
+2025-08-04 09:19:42,058 - ERROR - [FAILED] Library Integration failed with exception: 'TrafficOrchestrator' object has no attribute 'data_manager'
+2025-08-04 09:19:42,058 - INFO - 
+==================================================
+2025-08-04 09:19:42,059 - INFO - Test Summary
+2025-08-04 09:19:42,059 - INFO - ==================================================
+2025-08-04 09:19:42,059 - INFO -   Event Bus: PASSED
+2025-08-04 09:19:42,059 - INFO -   Configuration Manager: PASSED
+2025-08-04 09:19:42,060 - INFO -   Data Manager: PASSED
+2025-08-04 09:19:42,060 - INFO -   Component Lifecycle: PASSED
+2025-08-04 09:19:42,060 - INFO -   Traffic Generators: PASSED
+2025-08-04 09:19:42,060 - INFO -   Orchestrator: FAILED
+2025-08-04 09:19:42,060 - INFO -   Library Integration: FAILED
+2025-08-04 09:19:42,060 - INFO - 
+Overall: 5/7 tests passed
+2025-08-04 09:19:42,061 - ERROR - [FAILED] 2 tests failed
+2025-08-04 09:21:21,337 - INFO - Baker Street Library Architecture Test
+2025-08-04 09:21:21,337 - INFO - =====================================
+2025-08-04 09:21:21,337 - INFO - 
+==================================================
+2025-08-04 09:21:21,338 - INFO - Running: Event Bus
+2025-08-04 09:21:21,338 - INFO - ==================================================
+2025-08-04 09:21:21,338 - INFO - === Testing Event Bus ===
+2025-08-04 09:21:21,338 - INFO - Subscribed test_callback to test_event
+2025-08-04 09:21:21,338 - INFO - Subscribed test_callback to traffic_event
+2025-08-04 09:21:21,339 - INFO - Received event: test_event - {'message': 'Hello World', 'count': 1}
+2025-08-04 09:21:21,339 - INFO - Received event: traffic_event - {'source': 'test', 'type': 'syslog'}
+2025-08-04 09:21:21,339 - INFO - Received event: test_event - {'message': 'Goodbye', 'count': 2}
+2025-08-04 09:21:21,339 - INFO - Events received: 3
+2025-08-04 09:21:21,339 - INFO - Event history: 3
+2025-08-04 09:21:21,340 - INFO - Test events: 2
+2025-08-04 09:21:21,340 - INFO - [SUCCESS] Event Bus completed
+2025-08-04 09:21:21,340 - INFO - 
+==================================================
+2025-08-04 09:21:21,340 - INFO - Running: Configuration Manager
+2025-08-04 09:21:21,340 - INFO - ==================================================
+2025-08-04 09:21:21,341 - INFO - === Testing Configuration Manager ===
+2025-08-04 09:21:21,341 - INFO - Loaded config: {'enabled': True, 'interval': 60, 'servers': ['server1', 'server2']}
+2025-08-04 09:21:21,341 - INFO - Updated config for test_component
+2025-08-04 09:21:21,342 - INFO - Updated config: {'enabled': False, 'interval': 60, 'servers': ['server1', 'server2']}
+2025-08-04 09:21:21,342 - INFO - [SUCCESS] Configuration Manager completed
+2025-08-04 09:21:21,342 - INFO - 
+==================================================
+2025-08-04 09:21:21,343 - INFO - Running: Data Manager
+2025-08-04 09:21:21,343 - INFO - ==================================================
+2025-08-04 09:21:21,343 - INFO - === Testing Data Manager ===
+2025-08-04 09:21:21,343 - INFO - Registered loader for test
+2025-08-04 09:21:21,343 - INFO - Loaded test data: test_file.json
+2025-08-04 09:21:21,343 - INFO - Loaded data: {'test_data': 'value', 'count': 42}
+2025-08-04 09:21:21,344 - INFO - Cached data: {'test_data': 'value', 'count': 42}
+2025-08-04 09:21:21,344 - INFO - [SUCCESS] Data Manager completed
+2025-08-04 09:21:21,344 - INFO - 
+==================================================
+2025-08-04 09:21:21,344 - INFO - Running: Component Lifecycle
+2025-08-04 09:21:21,344 - INFO - ==================================================
+2025-08-04 09:21:21,344 - INFO - === Testing Component Lifecycle ===
+2025-08-04 09:21:21,345 - INFO - Initialized test_component
+2025-08-04 09:21:21,345 - INFO - Started test_component
+2025-08-04 09:21:21,345 - INFO - Component status: {'name': 'test_component', 'initialized': True, 'started': True}
+2025-08-04 09:21:21,345 - INFO - Stopped test_component
+2025-08-04 09:21:21,345 - INFO - [SUCCESS] Component Lifecycle completed
+2025-08-04 09:21:21,346 - INFO - 
+==================================================
+2025-08-04 09:21:21,346 - INFO - Running: Traffic Generators
+2025-08-04 09:21:21,346 - INFO - ==================================================
+2025-08-04 09:21:21,346 - INFO - === Testing Traffic Generators ===
+2025-08-04 09:21:21,346 - INFO - Registered loader for json
+2025-08-04 09:21:21,346 - INFO - Registered loader for yaml
+2025-08-04 09:21:21,346 - INFO - Registered loader for yml
+2025-08-04 09:21:21,347 - INFO - Initialized Baker Street Library
+2025-08-04 09:21:21,347 - INFO - Initialized NTP Synchronizer with primary server: pool.ntp.org
+2025-08-04 09:21:21,347 - INFO - Initialized Time Coordinator
+2025-08-04 09:21:21,348 - INFO - Started NTP synchronization thread
+2025-08-04 09:21:21,348 - INFO - Started time synchronization
+2025-08-04 09:21:21,348 - INFO - Set time coordinator
+2025-08-04 09:21:21,348 - INFO - Initializing all components...
+2025-08-04 09:21:21,349 - WARNING - Could not load vendor config: No loader registered for vendors
+2025-08-04 09:21:21,349 - INFO - Using default vendor configurations
+2025-08-04 09:21:21,349 - INFO - Initialized syslog_generator
+2025-08-04 09:21:21,349 - WARNING - Could not load web traffic data: No loader registered for patterns
+2025-08-04 09:21:21,350 - INFO - Using default web traffic patterns
+2025-08-04 09:21:21,350 - INFO - Initialized web_generator
+2025-08-04 09:21:21,350 - INFO - All components initialized successfully
+2025-08-04 09:21:21,397 - INFO - NTP sync successful with pool.ntp.org: offset=3963306092.223s, quality=poor
+2025-08-04 09:21:21,398 - INFO - Library status: {'components': {'syslog_generator': {'name': 'syslog_generator', 'initialized': True, 'generation_count': 0, 'last_generation': None, 'config': {}}, 'web_generator': {'name': 'web_generator', 'initialized': True, 'generation_count': 0, 'last_generation': None, 'config': {}}}, 'component_count': 2, 'event_bus': {'subscriber_count': 0, 'event_history_count': 0}, 'time_coordinator': {'ntp_status': {'is_synchronized': False, 'is_healthy': False, 'last_sync': None, 'current_offset': 0.0, 'server_used': '', 'sync_quality': 'unknown', 'error_count': 0, 'synchronized_time': '2151-03-08T23:42:53.621053'}, 'component_count': 0, 'components': {}, 'overall_healthy': False}}
+2025-08-04 09:21:21,398 - INFO - Generated 3 syslog events
+2025-08-04 09:21:21,398 - INFO - Generated 0 web events
+2025-08-04 09:21:21,398 - INFO - Stopping all components...
+2025-08-04 09:21:21,399 - INFO - Stopped syslog generation
+2025-08-04 09:21:21,399 - INFO - Stopped syslog_generator
+2025-08-04 09:21:21,399 - INFO - Stopped web traffic generation
+2025-08-04 09:21:21,399 - INFO - Stopped web_generator
+2025-08-04 09:21:21,399 - INFO - All components stopped successfully
+2025-08-04 09:21:21,399 - INFO - [SUCCESS] Traffic Generators completed
+2025-08-04 09:21:21,400 - INFO - 
+==================================================
+2025-08-04 09:21:21,400 - INFO - Running: Orchestrator
+2025-08-04 09:21:21,401 - INFO - ==================================================
+2025-08-04 09:21:21,401 - INFO - === Testing Traffic Orchestrator ===
+2025-08-04 09:21:21,401 - INFO - Registered loader for json
+2025-08-04 09:21:21,401 - INFO - Registered loader for yaml
+2025-08-04 09:21:21,402 - INFO - Registered loader for yml
+2025-08-04 09:21:21,402 - INFO - Initialized Baker Street Library
+2025-08-04 09:21:21,402 - INFO - Initialized NTP Synchronizer with primary server: pool.ntp.org
+2025-08-04 09:21:21,402 - INFO - Initialized Time Coordinator
+2025-08-04 09:21:21,403 - INFO - Started NTP synchronization thread
+2025-08-04 09:21:21,403 - INFO - Started time synchronization
+2025-08-04 09:21:21,403 - INFO - Set time coordinator
+2025-08-04 09:21:21,403 - INFO - Registered generator: syslog_generator
+2025-08-04 09:21:21,404 - INFO - Registered generator: web_generator
+2025-08-04 09:21:21,404 - WARNING - Could not load vendor config: No loader registered for vendors
+2025-08-04 09:21:21,404 - INFO - Using default vendor configurations
+2025-08-04 09:21:21,404 - INFO - Initialized syslog_generator
+2025-08-04 09:21:21,404 - WARNING - Could not load web traffic data: No loader registered for patterns
+2025-08-04 09:21:21,405 - INFO - Using default web traffic patterns
+2025-08-04 09:21:21,405 - INFO - Initialized web_generator
+2025-08-04 09:21:21,405 - INFO - Initialized traffic orchestrator
+2025-08-04 09:21:21,405 - INFO - Started syslog generation
+2025-08-04 09:21:21,405 - INFO - Started syslog_generator
+2025-08-04 09:21:21,406 - INFO - Started web traffic generation
+2025-08-04 09:21:21,406 - INFO - Started web_generator
+2025-08-04 09:21:21,406 - INFO - Started traffic orchestrator
+2025-08-04 09:21:21,406 - INFO - Orchestrator status: {'name': 'traffic_orchestrator', 'initialized': True, 'running': True, 'generators': {'syslog_generator': {'name': 'syslog_generator', 'initialized': True, 'generation_count': 0, 'last_generation': None, 'config': {}}, 'web_generator': {'name': 'web_generator', 'initialized': True, 'generation_count': 0, 'last_generation': None, 'config': {}}}, 'generator_count': 2}
+2025-08-04 09:21:21,406 - INFO - Stopped syslog generation
+2025-08-04 09:21:21,406 - INFO - Stopped syslog_generator
+2025-08-04 09:21:21,407 - INFO - Stopped web traffic generation
+2025-08-04 09:21:21,407 - INFO - Stopped web_generator
+2025-08-04 09:21:21,407 - INFO - Stopped traffic orchestrator
+2025-08-04 09:21:21,407 - INFO - [SUCCESS] Orchestrator completed
+2025-08-04 09:21:21,407 - INFO - 
+==================================================
+2025-08-04 09:21:21,408 - INFO - Running: Library Integration
+2025-08-04 09:21:21,408 - INFO - ==================================================
+2025-08-04 09:21:21,408 - INFO - === Testing Library Integration ===
+2025-08-04 09:21:21,408 - INFO - Registered loader for json
+2025-08-04 09:21:21,409 - INFO - Registered loader for yaml
+2025-08-04 09:21:21,409 - INFO - Registered loader for yml
+2025-08-04 09:21:21,409 - INFO - Initialized Baker Street Library
+2025-08-04 09:21:21,409 - INFO - Initialized NTP Synchronizer with primary server: pool.ntp.org
+2025-08-04 09:21:21,410 - INFO - Initialized Time Coordinator
+2025-08-04 09:21:21,410 - INFO - Started NTP synchronization thread
+2025-08-04 09:21:21,410 - INFO - Started time synchronization
+2025-08-04 09:21:21,410 - INFO - Set time coordinator
+2025-08-04 09:21:21,411 - INFO - Registered generator: syslog_generator
+2025-08-04 09:21:21,411 - INFO - Registered generator: web_generator
+2025-08-04 09:21:21,411 - INFO - Initializing all components...
+2025-08-04 09:21:21,411 - WARNING - Could not load vendor config: No loader registered for vendors
+2025-08-04 09:21:21,412 - INFO - Using default vendor configurations
+2025-08-04 09:21:21,412 - INFO - Initialized syslog_generator
+2025-08-04 09:21:21,412 - WARNING - Could not load web traffic data: No loader registered for patterns
+2025-08-04 09:21:21,412 - INFO - Using default web traffic patterns
+2025-08-04 09:21:21,412 - INFO - Initialized web_generator
+2025-08-04 09:21:21,413 - WARNING - Could not load vendor config: No loader registered for vendors
+2025-08-04 09:21:21,413 - INFO - Using default vendor configurations
+2025-08-04 09:21:21,413 - INFO - Initialized syslog_generator
+2025-08-04 09:21:21,413 - WARNING - Could not load web traffic data: No loader registered for patterns
+2025-08-04 09:21:21,413 - INFO - Using default web traffic patterns
+2025-08-04 09:21:21,413 - INFO - Initialized web_generator
+2025-08-04 09:21:21,413 - INFO - Initialized traffic orchestrator
+2025-08-04 09:21:21,413 - INFO - All components initialized successfully
+2025-08-04 09:21:21,414 - INFO - Starting all components...
+2025-08-04 09:21:21,414 - INFO - Started syslog generation
+2025-08-04 09:21:21,414 - INFO - Started syslog_generator
+2025-08-04 09:21:21,414 - INFO - Started web traffic generation
+2025-08-04 09:21:21,414 - INFO - Started web_generator
+2025-08-04 09:21:21,414 - INFO - Started syslog generation
+2025-08-04 09:21:21,414 - INFO - Started syslog_generator
+2025-08-04 09:21:21,414 - INFO - Started web traffic generation
+2025-08-04 09:21:21,415 - INFO - Started web_generator
+2025-08-04 09:21:21,415 - INFO - Started traffic orchestrator
+2025-08-04 09:21:21,415 - INFO - All components started successfully
+2025-08-04 09:21:21,444 - INFO - NTP sync successful with pool.ntp.org: offset=3963306092.271s, quality=poor
+2025-08-04 09:21:21,451 - INFO - NTP sync successful with pool.ntp.org: offset=3963306092.277s, quality=poor
+2025-08-04 09:21:21,451 - INFO - Full library status: {'components': {'syslog_generator': {'name': 'syslog_generator', 'initialized': True, 'generation_count': 0, 'last_generation': None, 'config': {}}, 'web_generator': {'name': 'web_generator', 'initialized': True, 'generation_count': 0, 'last_generation': None, 'config': {}}, 'orchestrator': {'name': 'traffic_orchestrator', 'initialized': True, 'running': True, 'generators': {'syslog_generator': {'name': 'syslog_generator', 'initialized': True, 'generation_count': 0, 'last_generation': None, 'config': {}}, 'web_generator': {'name': 'web_generator', 'initialized': True, 'generation_count': 0, 'last_generation': None, 'config': {}}}, 'generator_count': 2}}, 'component_count': 3, 'event_bus': {'subscriber_count': 0, 'event_history_count': 0}, 'time_coordinator': {'ntp_status': {'is_synchronized': False, 'is_healthy': False, 'last_sync': None, 'current_offset': 0.0, 'server_used': '', 'sync_quality': 'unknown', 'error_count': 0, 'synchronized_time': '2151-03-08T23:42:53.728686'}, 'component_count': 0, 'components': {}, 'overall_healthy': False}}
+2025-08-04 09:21:21,452 - INFO - Event bus history: 0 events
+2025-08-04 09:21:21,452 - INFO - Stopping all components...
+2025-08-04 09:21:21,452 - INFO - Stopped syslog generation
+2025-08-04 09:21:21,452 - INFO - Stopped syslog_generator
+2025-08-04 09:21:21,452 - INFO - Stopped web traffic generation
+2025-08-04 09:21:21,453 - INFO - Stopped web_generator
+2025-08-04 09:21:21,453 - INFO - Stopped syslog generation
+2025-08-04 09:21:21,453 - INFO - Stopped syslog_generator
+2025-08-04 09:21:21,453 - INFO - Stopped web traffic generation
+2025-08-04 09:21:21,453 - INFO - Stopped web_generator
+2025-08-04 09:21:21,453 - INFO - Stopped traffic orchestrator
+2025-08-04 09:21:21,453 - INFO - All components stopped successfully
+2025-08-04 09:21:21,454 - INFO - [SUCCESS] Library Integration completed
+2025-08-04 09:21:21,454 - INFO - 
+==================================================
+2025-08-04 09:21:21,454 - INFO - Test Summary
+2025-08-04 09:21:21,454 - INFO - ==================================================
+2025-08-04 09:21:21,454 - INFO -   Event Bus: PASSED
+2025-08-04 09:21:21,454 - INFO -   Configuration Manager: PASSED
+2025-08-04 09:21:21,454 - INFO -   Data Manager: PASSED
+2025-08-04 09:21:21,454 - INFO -   Component Lifecycle: PASSED
+2025-08-04 09:21:21,455 - INFO -   Traffic Generators: PASSED
+2025-08-04 09:21:21,455 - INFO -   Orchestrator: PASSED
+2025-08-04 09:21:21,455 - INFO -   Library Integration: PASSED
+2025-08-04 09:21:21,455 - INFO - 
+Overall: 7/7 tests passed
+2025-08-04 09:21:21,455 - INFO - [SUCCESS] All library architecture tests passed

@@ -1,0 +1,152 @@
+2025-08-04 08:56:43,341 - INFO - Baker Street Tools Integration Demo
+2025-08-04 08:56:43,342 - INFO - ===================================
+2025-08-04 08:56:43,342 - INFO - === Demo: Lestrade Data Loading ===
+2025-08-04 08:56:43,343 - INFO - Loading Lestrade data structures...
+2025-08-04 08:56:43,344 - INFO - Loaded 5 user profiles
+2025-08-04 08:56:43,345 - INFO - Loaded user agents for 6 browsers
+2025-08-04 08:56:43,345 - INFO - Loaded 5 user profiles:
+2025-08-04 08:56:43,346 - INFO -   - business_professional
+2025-08-04 08:56:43,347 - INFO -   - tech_enthusiast
+2025-08-04 08:56:43,347 - INFO -   - student
+2025-08-04 08:56:43,348 - INFO -   - retail_shopper
+2025-08-04 08:56:43,348 - INFO -   - news_reader
+2025-08-04 08:56:43,348 - INFO - Loaded user agents for 6 browsers:
+2025-08-04 08:56:43,348 - INFO -   - chrome
+2025-08-04 08:56:43,349 - INFO -   - firefox
+2025-08-04 08:56:43,349 - INFO -   - safari
+2025-08-04 08:56:43,349 - INFO -   - edge
+2025-08-04 08:56:43,349 - INFO -   - opera
+2025-08-04 08:56:43,349 - INFO -   - brave
+2025-08-04 08:56:43,350 - INFO - Loaded 8 categories:
+2025-08-04 08:56:43,350 - INFO -   - business
+2025-08-04 08:56:43,350 - INFO -   - entertainment
+2025-08-04 08:56:43,350 - INFO -   - sports
+2025-08-04 08:56:43,351 - INFO -   - news
+2025-08-04 08:56:43,351 - INFO -   - finance
+2025-08-04 08:56:43,352 - INFO -   - shopping
+2025-08-04 08:56:43,352 - INFO -   - technology
+2025-08-04 08:56:43,352 - INFO -   - social_media
+2025-08-04 08:56:43,352 - INFO - Business professional profile: Business Professional
+2025-08-04 08:56:43,353 - INFO -   Primary categories: ['business', 'news', 'finance']
+2025-08-04 08:56:43,353 - INFO -   Morning pattern: ['business', 'news', 'finance']
+2025-08-04 08:56:43,353 - INFO - Chrome Windows user agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWeb...
+2025-08-04 08:56:43,353 - INFO - === Demo: Web Traffic to Syslog Mapping ===
+2025-08-04 08:56:43,354 - INFO - Loading Lestrade data structures...
+2025-08-04 08:56:43,355 - INFO - Loaded 5 user profiles
+2025-08-04 08:56:43,356 - INFO - Loaded user agents for 6 browsers
+2025-08-04 08:56:43,357 - INFO - Generated 1 syslog events for web event:
+2025-08-04 08:56:43,357 - INFO -   fortinet: Web filtering: https://mail.google.com allowed for user workstation-01
+2025-08-04 08:56:43,357 - INFO - === Demo: Enhanced Playbook with User Profiles ===
+2025-08-04 08:56:43,371 - INFO - Loaded playbook: enhanced-corporate-network-playbook
+2025-08-04 08:56:43,371 - INFO - Initializing network state...
+2025-08-04 08:56:43,371 - INFO - Network initialized with 8 devices
+2025-08-04 08:56:43,372 - INFO - Initialized MultiVendorPlaybookGenerator with playbook: playbooks/enhanced-corporate-network-playbook.yaml
+2025-08-04 08:56:43,372 - INFO - Loading Lestrade data structures...
+2025-08-04 08:56:43,372 - INFO - Loaded 5 user profiles
+2025-08-04 08:56:43,373 - INFO - Loaded user agents for 6 browsers
+2025-08-04 08:56:43,373 - INFO - Enhancing devices with Lestrade user profiles...
+2025-08-04 08:56:43,373 - INFO - Device enhancement completed
+2025-08-04 08:56:43,373 - INFO - Integration Statistics:
+2025-08-04 08:56:43,373 - INFO -   total_devices: 8
+2025-08-04 08:56:43,374 - INFO -   devices_with_profiles: 4
+2025-08-04 08:56:43,374 - INFO -   available_user_profiles: 5
+2025-08-04 08:56:43,374 - INFO -   available_user_agents: 6
+2025-08-04 08:56:43,374 - INFO -   available_categories: 8
+2025-08-04 08:56:43,374 - INFO -   supported_vendors: [Zone(name='DMZ Zone', subnet='10.0.1.0/24', devices=[EnhancedDevice(name='web-server-01', ip='10.0.1.10', vendor='fortinet', role='web-server', zone='dmz'), EnhancedDevice(name='mail-server-01', ip='10.0.1.20', vendor='cisco', role='mail-server', zone='dmz')]), Zone(name='Internal Network', subnet='192.168.1.0/24', devices=[EnhancedDevice(name='workstation-01', ip='192.168.1.100', vendor='fortinet', role='user-workstation', zone='internal'), EnhancedDevice(name='workstation-02', ip='192.168.1.101', vendor='crowdstrike', role='user-workstation', zone='internal'), EnhancedDevice(name='workstation-03', ip='192.168.1.102', vendor='okta', role='user-workstation', zone='internal'), EnhancedDevice(name='fileserver-01', ip='192.168.1.10', vendor='crowdstrike', role='file-server', zone='internal')]), Zone(name='Management Network', subnet='172.16.1.0/24', devices=[EnhancedDevice(name='admin-workstation-01', ip='172.16.1.10', vendor='cisco', role='admin-workstation', zone='management'), EnhancedDevice(name='backup-server-01', ip='172.16.1.20', vendor='suricata', role='backup-server', zone='management')])]
+2025-08-04 08:56:43,375 - INFO - Enhanced Devices with User Profiles:
+2025-08-04 08:56:43,375 - INFO -   Zone: dmz
+2025-08-04 08:56:43,375 - INFO -     web-server-01 (10.0.1.10): Server device
+2025-08-04 08:56:43,375 - INFO -     mail-server-01 (10.0.1.20): Server device
+2025-08-04 08:56:43,376 - INFO -   Zone: internal
+2025-08-04 08:56:43,376 - INFO -     workstation-01 (192.168.1.100): business_professional - chrome on linux
+2025-08-04 08:56:43,376 - INFO -     workstation-02 (192.168.1.101): business_professional - firefox on macos
+2025-08-04 08:56:43,377 - INFO -     workstation-03 (192.168.1.102): tech_enthusiast - edge on linux
+2025-08-04 08:56:43,377 - INFO -     fileserver-01 (192.168.1.10): Server device
+2025-08-04 08:56:43,377 - INFO -   Zone: management
+2025-08-04 08:56:43,378 - INFO -     admin-workstation-01 (172.16.1.10): business_professional - chrome on windows
+2025-08-04 08:56:43,378 - INFO -     backup-server-01 (172.16.1.20): Server device
+2025-08-04 08:56:43,378 - INFO - === Demo: Coordinated Traffic Generation ===
+2025-08-04 08:56:43,391 - INFO - Loaded playbook: enhanced-corporate-network-playbook
+2025-08-04 08:56:43,391 - INFO - Initializing network state...
+2025-08-04 08:56:43,391 - INFO - Network initialized with 8 devices
+2025-08-04 08:56:43,392 - INFO - Initialized MultiVendorPlaybookGenerator with playbook: playbooks/enhanced-corporate-network-playbook.yaml
+2025-08-04 08:56:43,392 - INFO - Loading Lestrade data structures...
+2025-08-04 08:56:43,393 - INFO - Loaded 5 user profiles
+2025-08-04 08:56:43,394 - INFO - Loaded user agents for 6 browsers
+2025-08-04 08:56:43,394 - INFO - Enhancing devices with Lestrade user profiles...
+2025-08-04 08:56:43,394 - INFO - Device enhancement completed
+2025-08-04 08:56:43,395 - INFO - Generating coordinated traffic for 2 minutes...
+2025-08-04 08:56:43,395 - INFO - Generating coordinated traffic for 2 minutes...
+2025-08-04 08:56:43,395 - INFO - Generated 3 web events for device workstation-01
+2025-08-04 08:56:43,396 - INFO - Generated 3 syslog events for workstation-01 (fortinet)
+2025-08-04 08:56:43,396 - INFO - Generated 2 web events for device workstation-02
+2025-08-04 08:56:43,396 - INFO - Generated 2 syslog events for workstation-02 (crowdstrike)
+2025-08-04 08:56:43,397 - INFO - Generated 3 web events for device workstation-03
+2025-08-04 08:56:43,397 - INFO - Generated 0 syslog events for workstation-03 (okta)
+2025-08-04 08:56:43,397 - INFO - Generated 3 web events for device admin-workstation-01
+2025-08-04 08:56:43,397 - INFO - Generated 3 syslog events for admin-workstation-01 (cisco)
+2025-08-04 08:56:43,397 - INFO - Coordinated traffic generation completed. Total events: 8
+2025-08-04 08:56:43,398 - INFO - Generated Syslog Events by Vendor:
+2025-08-04 08:56:43,398 - INFO -   fortinet: 3 events
+2025-08-04 08:56:43,398 - INFO -     Sample: Web filtering: https://www.dropbox.com allowed for user workstation-01
+2025-08-04 08:56:43,398 - INFO -   crowdstrike: 2 events
+2025-08-04 08:56:43,398 - INFO -     Sample: Browser activity: https://www.wsj.com accessed by workstation-02
+2025-08-04 08:56:43,399 - INFO -   okta: 0 events
+2025-08-04 08:56:43,399 - INFO -   cisco: 3 events
+2025-08-04 08:56:43,399 - INFO -     Sample: Web request: https://www.intercom.com from 172.16.1.10
+2025-08-04 08:56:43,399 - INFO - Total events generated: 8
+2025-08-04 08:56:43,399 - INFO - Event Correlation Analysis:
+2025-08-04 08:56:43,399 - INFO -   fortinet events by device:
+2025-08-04 08:56:43,400 - INFO -     workstation-01: 3 events
+2025-08-04 08:56:43,400 - INFO -   crowdstrike events by device:
+2025-08-04 08:56:43,400 - INFO -     workstation-02: 2 events
+2025-08-04 08:56:43,401 - INFO -   cisco events by device:
+2025-08-04 08:56:43,401 - INFO -     admin-workstation-01: 3 events
+2025-08-04 08:56:43,401 - INFO - === Demo: User Behavior Patterns ===
+2025-08-04 08:56:43,402 - INFO - Loading Lestrade data structures...
+2025-08-04 08:56:43,403 - INFO - Loaded 5 user profiles
+2025-08-04 08:56:43,403 - INFO - Loaded user agents for 6 browsers
+2025-08-04 08:56:43,403 - INFO - Generating web sessions for different user profiles:
+2025-08-04 08:56:43,404 - INFO - 
+Device: business-01 (business_professional)
+2025-08-04 08:56:43,404 - INFO -   Morning browsing pattern: ['business', 'news', 'finance']
+2025-08-04 08:56:43,404 - INFO -   User agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWeb...
+2025-08-04 08:56:43,405 - INFO -   Primary categories: ['business', 'news', 'finance']
+2025-08-04 08:56:43,405 - INFO -   Session duration: {'min': 15, 'max': 45}
+2025-08-04 08:56:43,405 - INFO - 
+Device: tech-01 (tech_enthusiast)
+2025-08-04 08:56:43,406 - INFO -   Morning browsing pattern: ['technology', 'news', 'social_media']
+2025-08-04 08:56:43,406 - INFO -   User agent: Mozilla/5.0 (X11; Linux x86_64; rv:120.0) Gecko/20...
+2025-08-04 08:56:43,406 - INFO -   Primary categories: ['technology', 'gaming', 'social_media']
+2025-08-04 08:56:43,406 - INFO -   Session duration: {'min': 20, 'max': 60}
+2025-08-04 08:56:43,406 - INFO - 
+Device: student-01 (student)
+2025-08-04 08:56:43,407 - INFO -   Morning browsing pattern: ['education', 'news', 'social_media']
+2025-08-04 08:56:43,407 - INFO -   User agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) Ap...
+2025-08-04 08:56:43,407 - INFO -   Primary categories: ['education', 'social_media', 'entertainment']
+2025-08-04 08:56:43,407 - INFO -   Session duration: {'min': 10, 'max': 30}
+2025-08-04 08:56:43,408 - INFO - === Demo: Vendor-Specific Web Traffic Mapping ===
+2025-08-04 08:56:43,408 - INFO - Loading Lestrade data structures...
+2025-08-04 08:56:43,409 - INFO - Loaded 5 user profiles
+2025-08-04 08:56:43,409 - INFO - Loaded user agents for 6 browsers
+2025-08-04 08:56:43,410 - INFO - Vendor-specific web traffic mapping:
+2025-08-04 08:56:43,410 - INFO -   FORTINET:
+2025-08-04 08:56:43,410 - INFO -     Web filtering: https://mail.google.com allowed for user workstation-01
+2025-08-04 08:56:43,411 - INFO -   CISCO:
+2025-08-04 08:56:43,411 - INFO -     Web request: https://mail.google.com from 192.168.1.100
+2025-08-04 08:56:43,411 - INFO -   CROWDSTRIKE:
+2025-08-04 08:56:43,412 - INFO -     Browser activity: https://mail.google.com accessed by workstation-01
+2025-08-04 08:56:43,412 - INFO -   OKTA:
+2025-08-04 08:56:43,412 - INFO -     SSO authentication: https://mail.google.com accessed by workstation-01
+2025-08-04 08:56:43,412 - INFO -   ZEEK:
+2025-08-04 08:56:43,413 - INFO -     HTTP request: https://mail.google.com from 192.168.1.100
+2025-08-04 08:56:43,413 - INFO - 
+=== Integration Demo Completed Successfully ===
+2025-08-04 08:56:43,413 - INFO - Key Features Demonstrated:
+2025-08-04 08:56:43,430 - INFO - 
+Next Steps:
+2025-08-04 08:56:43,430 - INFO -   1. Implement real-time event coordination
+2025-08-04 08:56:43,431 - INFO -   2. Add NTP time synchronization
+2025-08-04 08:56:43,431 - INFO -   3. Create library architecture
+2025-08-04 08:56:43,431 - INFO -   4. Develop PowerShell interface
+2025-08-04 08:56:43,431 - INFO -   5. Add advanced user behavior patterns

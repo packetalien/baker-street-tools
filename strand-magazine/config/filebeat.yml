@@ -1,0 +1,286 @@
+# Filebeat Configuration for Baker Street Labs Syslog Traffic Management
+# This configuration handles syslog traffic from multiple vendors
+
+# Filebeat Inputs - Syslog UDP Listeners
+filebeat.inputs:
+# Fortinet UTM Events
+- type: udp
+  host: "0.0.0.0:5140"
+  fields:
+    vendor: fortinet
+    type: syslog
+    format: cef
+  fields_under_root: true
+  tags: ["fortinet", "utm", "security"]
+
+# Cisco ASA Events
+- type: udp
+  host: "0.0.0.0:5141"
+  fields:
+    vendor: cisco
+    type: syslog
+    format: cef
+  fields_under_root: true
+  tags: ["cisco", "asa", "network"]
+
+# CrowdStrike Falcon Events
+- type: udp
+  host: "0.0.0.0:5142"
+  fields:
+    vendor: crowdstrike
+    type: syslog
+    format: json
+  fields_under_root: true
+  tags: ["crowdstrike", "falcon", "endpoint"]
+
+# Okta Authentication Events
+- type: udp
+  host: "0.0.0.0:5143"
+  fields:
+    vendor: okta
+    type: syslog
+    format: json
+  fields_under_root: true
+  tags: ["okta", "auth", "identity"]
+
+# Snort IDS/IPS Events
+- type: udp
+  host: "0.0.0.0:5144"
+  fields:
+    vendor: snort
+    type: syslog
+    format: default
+  fields_under_root: true
+  tags: ["snort", "ids", "ips"]
+
+# Suricata IDS/IPS Events
+- type: udp
+  host: "0.0.0.0:5145"
+  fields:
+    vendor: suricata
+    type: syslog
+    format: eve
+  fields_under_root: true
+  tags: ["suricata", "ids", "ips"]
+
+# Zeek Network Security Monitoring
+- type: udp
+  host: "0.0.0.0:5146"
+  fields:
+    vendor: zeek
+    type: syslog
+    format: json
+  fields_under_root: true
+  tags: ["zeek", "nsm", "network"]
+
+# pfSense Firewall Events (Custom Parsing)
+- type: udp
+  host: "0.0.0.0:5147"
+  fields:
+    vendor: pfsense
+    type: syslog
+    format: default
+  fields_under_root: true
+  tags: ["pfsense", "firewall", "network"]
+
+# OSSEC HIDS Events (Custom Parsing)
+- type: udp
+  host: "0.0.0.0:5148"
+  fields:
+    vendor: ossec
+    type: syslog
+    format: default
+  fields_under_root: true
+  tags: ["ossec", "hids", "host"]
+
+# Processors for Vendor-Specific Parsing
+processors:
+# Fortinet CEF Processing
+- if:
+    equals:
+      vendor: fortinet
+  then:
+    - decode_cef:
+        field: message
+        target_field: cef
+    - drop_fields:
+        fields: ["message"]
+    - rename:
+        fields:
+          - from: "cef.deviceVendor"
+            to: "fortinet.vendor"
+          - from: "cef.deviceProduct"
+            to: "fortinet.product"
+          - from: "cef.deviceVersion"
+            to: "fortinet.version"
+          - from: "cef.deviceEventClassId"
+            to: "fortinet.event_id"
+          - from: "cef.name"
+            to: "fortinet.event_name"
+          - from: "cef.severity"
+            to: "fortinet.severity"
+
+# Cisco CEF Processing
+- if:
+    equals:
+      vendor: cisco
+  then:
+    - decode_cef:
+        field: message
+        target_field: cef
+    - drop_fields:
+        fields: ["message"]
+    - rename:
+        fields:
+          - from: "cef.deviceVendor"
+            to: "cisco.vendor"
+          - from: "cef.deviceProduct"
+            to: "cisco.product"
+          - from: "cef.deviceVersion"
+            to: "cisco.version"
+          - from: "cef.deviceEventClassId"
+            to: "cisco.event_id"
+          - from: "cef.name"
+            to: "cisco.event_name"
+          - from: "cef.severity"
+            to: "cisco.severity"
+
+# CrowdStrike JSON Processing
+- if:
+    equals:
+      vendor: crowdstrike
+  then:
+    - decode_json_fields:
+        fields: ["message"]
+        target: "crowdstrike"
+    - drop_fields:
+        fields: ["message"]
+
+# Okta JSON Processing
+- if:
+    equals:
+      vendor: okta
+  then:
+    - decode_json_fields:
+        fields: ["message"]
+        target: "okta"
+    - drop_fields:
+        fields: ["message"]
+
+# Snort Alert Processing
+- if:
+    equals:
+      vendor: snort
+  then:
+    - grok:
+        field: message
+        patterns:
+          - '\[**\] \[%{NUMBER:snort.gid}:%{NUMBER:snort.sid}:%{NUMBER:snort.rev}\] %{DATA:snort.signature} \[**\] \[Classification: %{DATA:snort.classification}\] \[Priority: %{NUMBER:snort.priority}\] {%{WORD:snort.protocol}} %{IP:snort.src_ip} -> %{IP:snort.dst_ip}'
+    - drop_fields:
+        fields: ["message"]
+
+# Suricata EVE Processing
+- if:
+    equals:
+      vendor: suricata
+  then:
+    - decode_json_fields:
+        fields: ["message"]
+        target: "suricata"
+    - drop_fields:
+        fields: ["message"]
+
+# Zeek JSON Processing
+- if:
+    equals:
+      vendor: zeek
+  then:
+    - decode_json_fields:
+        fields: ["message"]
+        target: "zeek"
+    - drop_fields:
+        fields: ["message"]
+
+# pfSense Custom Parsing
+- if:
+    equals:
+      vendor: pfsense
+  then:
+    - grok:
+        field: message
+        patterns:
+          - '%{SYSLOGTIMESTAMP:timestamp} %{DATA:hostname} %{DATA:program}: %{NUMBER:pfsense.rule_number},,%{NUMBER:pfsense.subrule},,%{NUMBER:pfsense.anchor},%{DATA:pfsense.interface},%{WORD:pfsense.action},%{WORD:pfsense.direction},%{NUMBER:pfsense.ip_version},%{DATA:pfsense.tos},%{DATA:pfsense.ecn},%{NUMBER:pfsense.ttl},%{NUMBER:pfsense.id},%{WORD:pfsense.flags},%{NUMBER:pfsense.proto},%{NUMBER:pfsense.proto_name},%{NUMBER:pfsense.length},%{IP:pfsense.src_ip},%{IP:pfsense.dst_ip},%{NUMBER:pfsense.src_port},%{NUMBER:pfsense.dst_port},%{NUMBER:pfsense.data_length},%{DATA:pfsense.tcp_flags},%{NUMBER:pfsense.seq},%{NUMBER:pfsense.ack},%{NUMBER:pfsense.window},%{DATA:pfsense.urg},%{DATA:pfsense.options}'
+    - drop_fields:
+        fields: ["message"]
+
+# OSSEC Custom Parsing
+- if:
+    equals:
+      vendor: ossec
+  then:
+    - grok:
+        field: message
+        patterns:
+          - '%{SYSLOGTIMESTAMP:timestamp} %{DATA:hostname} %{DATA:program}: Alert Level: %{NUMBER:ossec.alert_level}; Rule: %{NUMBER:ossec.rule_id}; Location: %{GREEDYDATA:ossec.location}; %{GREEDYDATA:ossec.details}'
+    - drop_fields:
+        fields: ["message"]
+
+# Add timestamp and host information
+- add_host_metadata:
+    when.not.contains.tags: forwarded
+- add_cloud_metadata: ~
+
+# Output to Elasticsearch with vendor-specific indices
+output.elasticsearch:
+  hosts: ["elasticsearch:9200"]
+  indices:
+    - index: "fortinet-%{+yyyy.MM.dd}"
+      when.equals:
+        vendor: fortinet
+    - index: "cisco-%{+yyyy.MM.dd}"
+      when.equals:
+        vendor: cisco
+    - index: "crowdstrike-%{+yyyy.MM.dd}"
+      when.equals:
+        vendor: crowdstrike
+    - index: "okta-%{+yyyy.MM.dd}"
+      when.equals:
+        vendor: okta
+    - index: "snort-%{+yyyy.MM.dd}"
+      when.equals:
+        vendor: snort
+    - index: "suricata-%{+yyyy.MM.dd}"
+      when.equals:
+        vendor: suricata
+    - index: "zeek-%{+yyyy.MM.dd}"
+      when.equals:
+        vendor: zeek
+    - index: "pfsense-%{+yyyy.MM.dd}"
+      when.equals:
+        vendor: pfsense
+    - index: "ossec-%{+yyyy.MM.dd}"
+      when.equals:
+        vendor: ossec
+
+# Setup Kibana
+setup.kibana:
+  host: "kibana:5601"
+
+# Setup dashboards and index patterns
+setup.dashboards.enabled: true
+setup.template.enabled: true
+setup.template.name: "syslog"
+setup.template.pattern: "*-*"
+
+# Logging configuration
+logging.level: info
+logging.to_files: true
+logging.files:
+  path: /var/log/filebeat
+  name: filebeat
+  keepfiles: 7
+  permissions: 0644
+
+# Monitoring
+monitoring.enabled: true
+monitoring.metrics.enabled: true 

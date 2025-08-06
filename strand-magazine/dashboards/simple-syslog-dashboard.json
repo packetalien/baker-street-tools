@@ -1,0 +1,83 @@
+{
+  "version": "8.11.0",
+  "objects": [
+    {
+      "id": "simple-syslog-dashboard",
+      "type": "dashboard",
+      "attributes": {
+        "title": "Baker Street Labs - Simple Syslog Overview",
+        "hits": 0,
+        "description": "Basic syslog traffic monitoring dashboard",
+        "panelsJSON": "[{\"version\":\"8.11.0\",\"gridData\":{\"x\":0,\"y\":0,\"w\":12,\"h\":8,\"i\":\"message-count\"},\"panelIndex\":\"message-count\",\"type\":\"visualization\",\"id\":\"message-count\",\"title\":\"Total Messages\",\"embeddableConfig\":{}},{\"version\":\"8.11.0\",\"gridData\":{\"x\":12,\"y\":0,\"w\":12,\"h\":8,\"i\":\"vendor-pie\"},\"panelIndex\":\"vendor-pie\",\"type\":\"visualization\",\"id\":\"vendor-pie\",\"title\":\"Vendor Distribution\",\"embeddableConfig\":{}},{\"version\":\"8.11.0\",\"gridData\":{\"x\":0,\"y\":8,\"w\":24,\"h\":12,\"i\":\"message-table\"},\"panelIndex\":\"message-table\",\"type\":\"visualization\",\"id\":\"message-table\",\"title\":\"Recent Messages\",\"embeddableConfig\":{}}]",
+        "optionsJSON": "{\"hidePanelTitles\":false,\"useMargins\":true}",
+        "version": 1,
+        "timeRestore": false,
+        "kibanaSavedObjectMeta": {
+          "searchSourceJSON": "{\"highlightAll\":true,\"version\":true,\"query\":{\"language\":\"kuery\",\"query\":\"*\"},\"filter\":[]}"
+        }
+      },
+      "references": [
+        {
+          "name": "message-count",
+          "type": "visualization",
+          "id": "message-count"
+        },
+        {
+          "name": "vendor-pie",
+          "type": "visualization",
+          "id": "vendor-pie"
+        },
+        {
+          "name": "message-table",
+          "type": "visualization",
+          "id": "message-table"
+        }
+      ]
+    },
+    {
+      "id": "message-count",
+      "type": "visualization",
+      "attributes": {
+        "title": "Total Messages",
+        "visState": "{\"title\":\"Total Messages\",\"type\":\"metric\",\"params\":{\"fontSize\":60,\"addTooltip\":true,\"addLegend\":false,\"type\":\"gauge\",\"gauge\":{\"percentageMode\":false,\"colorSchema\":\"Green to Red\",\"colorsRange\":[{\"from\":0,\"to\":100}],\"invertColors\":false,\"labels\":{\"show\":true,\"color\":\"black\"},\"scale\":{\"show\":true,\"labels\":{\"bottom\":false},\"color\":\"rgba(105,112,125,0.2)\"},\"type\":\"meter\",\"style\":{\"bgWidth\":0.9,\"width\":0.64,\"mask\":false,\"bgMask\":false,\"maskBars\":false,\"bgFill\":\"rgba(105,112,125,0.2)\",\"bgColor\":false,\"subText\":\"\",\"fontSize\":60,\"subColor\":\"rgba(105,112,125,0.2)\"},\"gaugeType\":\"Arc\",\"extendRange\":true,\"back\":false}}},\"aggs\":[{\"id\":\"1\",\"enabled\":true,\"type\":\"count\",\"schema\":\"metric\",\"params\":{\"customLabel\":\"Total Messages\"}}]}",
+        "uiStateJSON": "{}",
+        "description": "",
+        "version": 1,
+        "kibanaSavedObjectMeta": {
+          "searchSourceJSON": "{\"highlightAll\":true,\"version\":true,\"query\":{\"language\":\"kuery\",\"query\":\"*\"},\"filter\":[]}"
+        }
+      },
+      "references": []
+    },
+    {
+      "id": "vendor-pie",
+      "type": "visualization",
+      "attributes": {
+        "title": "Vendor Distribution",
+        "visState": "{\"title\":\"Vendor Distribution\",\"type\":\"pie\",\"params\":{\"type\":\"pie\",\"addTooltip\":true,\"addLegend\":true,\"legendPosition\":\"right\",\"isDonut\":false,\"labels\":{\"show\":false,\"values\":true,\"last_level\":true,\"truncate\":100}},\"aggs\":[{\"id\":\"1\",\"enabled\":true,\"type\":\"count\",\"schema\":\"metric\",\"params\":{}},{\"id\":\"2\",\"enabled\":true,\"type\":\"terms\",\"schema\":\"segment\",\"params\":{\"field\":\"vendor\",\"size\":10,\"order\":\"desc\",\"orderBy\":\"1\",\"otherBucket\":false,\"otherBucketLabel\":\"Other\",\"missingBucket\":false,\"missingBucketLabel\":\"Missing\"}}]}",
+        "uiStateJSON": "{}",
+        "description": "",
+        "version": 1,
+        "kibanaSavedObjectMeta": {
+          "searchSourceJSON": "{\"highlightAll\":true,\"version\":true,\"query\":{\"language\":\"kuery\",\"query\":\"*\"},\"filter\":[]}"
+        }
+      },
+      "references": []
+    },
+    {
+      "id": "message-table",
+      "type": "visualization",
+      "attributes": {
+        "title": "Recent Messages",
+        "visState": "{\"title\":\"Recent Messages\",\"type\":\"table\",\"params\":{\"perPage\":10,\"showPartialRows\":false,\"showMeticsAtAllLevels\":false,\"sort\":{\"columnIndex\":null,\"direction\":null},\"showTotal\":false,\"showToolbar\":true,\"totalFunc\":\"sum\"},\"aggs\":[{\"id\":\"1\",\"enabled\":true,\"type\":\"count\",\"schema\":\"metric\",\"params\":{\"customLabel\":\"Count\"}},{\"id\":\"2\",\"enabled\":true,\"type\":\"terms\",\"schema\":\"bucket\",\"params\":{\"field\":\"vendor\",\"size\":10,\"order\":\"desc\",\"orderBy\":\"1\",\"otherBucket\":false,\"otherBucketLabel\":\"Other\",\"missingBucket\":false,\"missingBucketLabel\":\"Missing\",\"customLabel\":\"Vendor\"}},{\"id\":\"3\",\"enabled\":true,\"type\":\"terms\",\"schema\":\"bucket\",\"params\":{\"field\":\"@timestamp\",\"size\":10,\"order\":\"desc\",\"orderBy\":\"_key\",\"otherBucket\":false,\"otherBucketLabel\":\"Other\",\"missingBucket\":false,\"missingBucketLabel\":\"Missing\",\"customLabel\":\"Timestamp\"}},{\"id\":\"4\",\"enabled\":true,\"type\":\"terms\",\"schema\":\"bucket\",\"params\":{\"field\":\"message\",\"size\":5,\"order\":\"desc\",\"orderBy\":\"1\",\"otherBucket\":false,\"otherBucketLabel\":\"Other\",\"missingBucket\":false,\"missingBucketLabel\":\"Missing\",\"customLabel\":\"Message\"}}]}",
+        "uiStateJSON": "{}",
+        "description": "",
+        "version": 1,
+        "kibanaSavedObjectMeta": {
+          "searchSourceJSON": "{\"highlightAll\":true,\"version\":true,\"query\":{\"language\":\"kuery\",\"query\":\"*\"},\"filter\":[]}"
+        }
+      },
+      "references": []
+    }
+  ]
+} 

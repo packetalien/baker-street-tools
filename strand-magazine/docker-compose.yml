@@ -1,0 +1,75 @@
+# Filebeat Docker Compose Configuration for Baker Street Labs
+# Syslog Traffic Management with Vendor-Specific Processing
+
+version: '3.8'
+
+services:
+  filebeat:
+    image: docker.elastic.co/beats/filebeat:8.11.0
+    container_name: filebeat-syslog
+    user: root
+    restart: unless-stopped
+    
+    # Volume mounts for configuration and logs
+    volumes:
+      - ./config/filebeat.yml:/usr/share/filebeat/filebeat.yml:ro
+      - /var/lib/docker/containers:/var/lib/docker/containers:ro
+      - /var/log/docker:/var/log/docker:ro
+      - filebeat-data:/usr/share/filebeat/data
+      - filebeat-logs:/var/log/filebeat
+    
+    # Port mappings for syslog UDP listeners
+    ports:
+      - "5140:5140/udp"  # Fortinet
+      - "5141:5141/udp"  # Cisco
+      - "5142:5142/udp"  # CrowdStrike
+      - "5143:5143/udp"  # Okta
+      - "5144:5144/udp"  # Snort
+      - "5145:5145/udp"  # Suricata
+      - "5146:5146/udp"  # Zeek
+      - "5147:5147/udp"  # pfSense
+      - "5148:5148/udp"  # OSSEC
+    
+    # Environment variables
+    environment:
+      - ELASTICSEARCH_URL=http://elasticsearch:9200
+      - KIBANA_URL=http://kibana:5601
+      - LOG_LEVEL=info
+    
+    # Network configuration
+    networks:
+      - elastic
+    
+    # Health check
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:5066/stats"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+    
+    # Resource limits
+    deploy:
+      resources:
+        limits:
+          memory: 512M
+          cpus: '0.5'
+        reservations:
+          memory: 256M
+          cpus: '0.25'
+    
+    # Dependencies - Using external Elasticsearch
+    # Note: Elasticsearch and Kibana are running in separate compose file
+
+# Volumes for persistent data
+volumes:
+  filebeat-data:
+    driver: local
+  filebeat-logs:
+    driver: local
+
+# Network configuration
+networks:
+  elastic:
+    external: true
+    name: elastic_elastic 

@@ -1,0 +1,223 @@
+{
+  "version": "8.11.0",
+  "objects": [
+    {
+      "id": "syslog-overview-dashboard",
+      "type": "dashboard",
+      "attributes": {
+        "title": "Baker Street Labs - Syslog Traffic Overview",
+        "hits": 0,
+        "description": "Comprehensive syslog traffic monitoring dashboard for all vendors",
+        "panelsJSON": "[{\"version\":\"8.11.0\",\"gridData\":{\"x\":0,\"y\":0,\"w\":24,\"h\":8,\"i\":\"syslog-traffic-rate\"},\"panelIndex\":\"syslog-traffic-rate\",\"type\":\"visualization\",\"id\":\"syslog-traffic-rate\",\"title\":\"Syslog Traffic Rate (Messages/Minute)\",\"embeddableConfig\":{}},{\"version\":\"8.11.0\",\"gridData\":{\"x\":0,\"y\":8,\"w\":12,\"h\":8,\"i\":\"vendor-distribution\"},\"panelIndex\":\"vendor-distribution\",\"type\":\"visualization\",\"id\":\"vendor-distribution\",\"title\":\"Vendor Distribution\",\"embeddableConfig\":{}},{\"version\":\"8.11.0\",\"gridData\":{\"x\":12,\"y\":8,\"w\":12,\"h\":8,\"i\":\"top-sources\"},\"panelIndex\":\"top-sources\",\"type\":\"visualization\",\"id\":\"top-sources\",\"title\":\"Top Source IPs\",\"embeddableConfig\":{}},{\"version\":\"8.11.0\",\"gridData\":{\"x\":0,\"y\":16,\"w\":24,\"h\":12,\"i\":\"live-syslog-stream\"},\"panelIndex\":\"live-syslog-stream\",\"type\":\"visualization\",\"id\":\"live-syslog-stream\",\"title\":\"Live Syslog Stream\",\"embeddableConfig\":{}},{\"version\":\"8.11.0\",\"gridData\":{\"x\":0,\"y\":28,\"w\":8,\"h\":8,\"i\":\"fortinet-stats\"},\"panelIndex\":\"fortinet-stats\",\"type\":\"visualization\",\"id\":\"fortinet-stats\",\"title\":\"Fortinet Stats\",\"embeddableConfig\":{}},{\"version\":\"8.11.0\",\"gridData\":{\"x\":8,\"y\":28,\"w\":8,\"h\":8,\"i\":\"cisco-stats\"},\"panelIndex\":\"cisco-stats\",\"type\":\"visualization\",\"id\":\"cisco-stats\",\"title\":\"Cisco Stats\",\"embeddableConfig\":{}},{\"version\":\"8.11.0\",\"gridData\":{\"x\":16,\"y\":28,\"w\":8,\"h\":8,\"i\":\"crowdstrike-stats\"},\"panelIndex\":\"crowdstrike-stats\",\"type\":\"visualization\",\"id\":\"crowdstrike-stats\",\"title\":\"CrowdStrike Stats\",\"embeddableConfig\":{}},{\"version\":\"8.11.0\",\"gridData\":{\"x\":0,\"y\":36,\"w\":8,\"h\":8,\"i\":\"okta-stats\"},\"panelIndex\":\"okta-stats\",\"type\":\"visualization\",\"id\":\"okta-stats\",\"title\":\"Okta Stats\",\"embeddableConfig\":{}},{\"version\":\"8.11.0\",\"gridData\":{\"x\":8,\"y\":36,\"w\":8,\"h\":8,\"i\":\"snort-stats\"},\"panelIndex\":\"snort-stats\",\"type\":\"visualization\",\"id\":\"snort-stats\",\"title\":\"Snort Stats\",\"embeddableConfig\":{}},{\"version\":\"8.11.0\",\"gridData\":{\"x\":16,\"y\":36,\"w\":8,\"h\":8,\"i\":\"suricata-stats\"},\"panelIndex\":\"suricata-stats\",\"type\":\"visualization\",\"id\":\"suricata-stats\",\"title\":\"Suricata Stats\",\"embeddableConfig\":{}}]",
+        "optionsJSON": "{\"hidePanelTitles\":false,\"useMargins\":true}",
+        "version": 1,
+        "timeRestore": false,
+        "kibanaSavedObjectMeta": {
+          "searchSourceJSON": "{\"highlightAll\":true,\"version\":true,\"query\":{\"language\":\"kuery\",\"query\":\"\"},\"filter\":[]}"
+        }
+      },
+      "references": [
+        {
+          "name": "syslog-traffic-rate",
+          "type": "visualization",
+          "id": "syslog-traffic-rate"
+        },
+        {
+          "name": "vendor-distribution",
+          "type": "visualization",
+          "id": "vendor-distribution"
+        },
+        {
+          "name": "top-sources",
+          "type": "visualization",
+          "id": "top-sources"
+        },
+        {
+          "name": "live-syslog-stream",
+          "type": "visualization",
+          "id": "live-syslog-stream"
+        },
+        {
+          "name": "fortinet-stats",
+          "type": "visualization",
+          "id": "fortinet-stats"
+        },
+        {
+          "name": "cisco-stats",
+          "type": "visualization",
+          "id": "cisco-stats"
+        },
+        {
+          "name": "crowdstrike-stats",
+          "type": "visualization",
+          "id": "crowdstrike-stats"
+        },
+        {
+          "name": "okta-stats",
+          "type": "visualization",
+          "id": "okta-stats"
+        },
+        {
+          "name": "snort-stats",
+          "type": "visualization",
+          "id": "snort-stats"
+        },
+        {
+          "name": "suricata-stats",
+          "type": "visualization",
+          "id": "suricata-stats"
+        }
+      ]
+    },
+    {
+      "id": "syslog-traffic-rate",
+      "type": "visualization",
+      "attributes": {
+        "title": "Syslog Traffic Rate",
+        "visState": "{\"title\":\"Syslog Traffic Rate\",\"type\":\"line\",\"params\":{\"type\":\"line\",\"grid\":{\"categoryLines\":false},\"categoryAxes\":[{\"id\":\"CategoryAxis-1\",\"type\":\"category\",\"position\":\"bottom\",\"show\":true,\"style\":{},\"scale\":{\"type\":\"linear\"},\"labels\":{\"show\":true,\"filter\":true,\"truncate\":100},\"title\":{}}],\"valueAxes\":[{\"id\":\"ValueAxis-1\",\"name\":\"LeftAxis-1\",\"type\":\"value\",\"position\":\"left\",\"show\":true,\"style\":{},\"scale\":{\"type\":\"linear\",\"mode\":\"normal\"},\"labels\":{\"show\":true,\"rotate\":0,\"filter\":false,\"truncate\":100},\"title\":{\"text\":\"Messages per Minute\"}}],\"seriesParams\":[{\"show\":true,\"type\":\"line\",\"mode\":\"normal\",\"data\":{\"label\":\"Messages\",\"id\":\"1\"},\"valueAxis\":\"ValueAxis-1\",\"drawLinesBetweenPoints\":true,\"lineWidth\":2,\"interpolate\":\"linear\",\"showCircles\":true}],\"addTooltip\":true,\"addLegend\":true,\"legendPosition\":\"right\",\"times\":[],\"addTimeMarker\":false,\"dimensions\":{\"x\":{\"accessor\":0,\"format\":{\"id\":\"date\",\"params\":{\"pattern\":\"HH:mm:ss\"}},\"params\":{\"date\":true,\"interval\":\"PT30S\",\"intervalESValue\":30,\"intervalESUnit\":\"s\",\"format\":\"HH:mm:ss\",\"bounds\":{\"min\":\"2025-08-05T08:00:00.000Z\",\"max\":\"2025-08-05T09:00:00.000Z\"}},\"y\":[{\"accessor\":1,\"format\":{\"id\":\"number\",\"params\":{\"pattern\":\"0,0\"}},\"params\":{\"defaultYExtents\":false,\"scale\":{\"type\":\"linear\",\"mode\":\"normal\"}}}]}},\"aggs\":[{\"id\":\"1\",\"enabled\":true,\"type\":\"count\",\"schema\":\"metric\",\"params\":{}},{\"id\":\"2\",\"enabled\":true,\"type\":\"date_histogram\",\"schema\":\"segment\",\"params\":{\"field\":\"@timestamp\",\"timeRange\":{\"from\":\"now-1h\",\"to\":\"now\"},\"useNormalizedEsInterval\":true,\"scaleMetricValues\":false,\"interval\":\"auto\",\"drop_partials\":false,\"min_doc_count\":0,\"extended_bounds\":{}}}]}",
+        "uiStateJSON": "{}",
+        "description": "",
+        "version": 1,
+        "kibanaSavedObjectMeta": {
+          "searchSourceJSON": "{\"highlightAll\":true,\"version\":true,\"query\":{\"language\":\"kuery\",\"query\":\"*\"},\"filter\":[]}"
+        }
+      },
+      "references": []
+    },
+    {
+      "id": "vendor-distribution",
+      "type": "visualization",
+      "attributes": {
+        "title": "Vendor Distribution",
+        "visState": "{\"title\":\"Vendor Distribution\",\"type\":\"pie\",\"params\":{\"type\":\"pie\",\"addTooltip\":true,\"addLegend\":true,\"legendPosition\":\"right\",\"isDonut\":false,\"labels\":{\"show\":false,\"values\":true,\"last_level\":true,\"truncate\":100}},\"aggs\":[{\"id\":\"1\",\"enabled\":true,\"type\":\"count\",\"schema\":\"metric\",\"params\":{}},{\"id\":\"2\",\"enabled\":true,\"type\":\"terms\",\"schema\":\"segment\",\"params\":{\"field\":\"vendor\",\"size\":10,\"order\":\"desc\",\"orderBy\":\"1\",\"otherBucket\":false,\"otherBucketLabel\":\"Other\",\"missingBucket\":false,\"missingBucketLabel\":\"Missing\"}}]}",
+        "uiStateJSON": "{}",
+        "description": "",
+        "version": 1,
+        "kibanaSavedObjectMeta": {
+          "searchSourceJSON": "{\"highlightAll\":true,\"version\":true,\"query\":{\"language\":\"kuery\",\"query\":\"*\"},\"filter\":[]}"
+        }
+      },
+      "references": []
+    },
+    {
+      "id": "top-sources",
+      "type": "visualization",
+      "attributes": {
+        "title": "Top Source IPs",
+        "visState": "{\"title\":\"Top Source IPs\",\"type\":\"horizontal_bar\",\"params\":{\"type\":\"histogram\",\"grid\":{\"categoryLines\":false},\"categoryAxes\":[{\"id\":\"CategoryAxis-1\",\"type\":\"category\",\"position\":\"left\",\"show\":true,\"style\":{},\"scale\":{\"type\":\"linear\"},\"labels\":{\"show\":true,\"filter\":true,\"truncate\":100},\"title\":{}}],\"valueAxes\":[{\"id\":\"ValueAxis-1\",\"name\":\"LeftAxis-1\",\"type\":\"value\",\"position\":\"bottom\",\"show\":true,\"style\":{},\"scale\":{\"type\":\"linear\",\"mode\":\"normal\"},\"labels\":{\"show\":true,\"rotate\":0,\"filter\":false,\"truncate\":100},\"title\":{\"text\":\"Message Count\"}}],\"seriesParams\":[{\"show\":true,\"type\":\"histogram\",\"mode\":\"normal\",\"data\":{\"label\":\"Messages\",\"id\":\"1\"},\"valueAxis\":\"ValueAxis-1\",\"drawLinesBetweenPoints\":true,\"lineWidth\":2,\"interpolate\":\"linear\",\"showCircles\":true}],\"addTooltip\":true,\"addLegend\":true,\"legendPosition\":\"right\",\"times\":[],\"addTimeMarker\":false,\"dimensions\":{\"x\":[{\"accessor\":0,\"format\":{\"id\":\"string\",\"params\":{\"transform\":\"none\"}},\"params\":{\"date\":false,\"defaultAggOrder\":2,\"defaultAggOrderSize\":10,\"otherBucket\":false,\"otherBucketLabel\":\"_other_\",\"missingBucket\":false,\"missingBucketLabel\":\"_missing_\",\"truncate\":100,\"aggFilter\":\"!((_metric_agg_types:count&&_metric_agg_types:cardinality)||(_metric_agg_types:avg&&_metric_agg_types:avg_bucket&&_metric_agg_types:derivative&&_metric_agg_types:serial_diff&&_metric_agg_types:cumulative_sum&&_metric_agg_types:moving_avg&&_metric_agg_types:sum&&_metric_agg_types:max&&_metric_agg_types:min&&_metric_agg_types:percentiles&&_metric_agg_types:percentile_ranks&&_metric_agg_types:filter_ratio&&_metric_agg_types:count&&_metric_agg_types:cardinality)||(_metric_agg_types:avg&&_metric_agg_types:avg_bucket&&_metric_agg_types:derivative&&_metric_agg_types:serial_diff&&_metric_agg_types:cumulative_sum&&_metric_agg_types:moving_avg&&_metric_agg_types:sum&&_metric_agg_types:max&&_metric_agg_types:min&&_metric_agg_types:percentiles&&_metric_agg_types:percentile_ranks&&_metric_agg_types:filter_ratio&&_metric_agg_types:count&&_metric_agg_types:cardinality))\",\"aggFilterOptions\":{\"disabled\":false},\"includeEmptyRows\":false,\"size\":5}}],\"y\":[{\"accessor\":1,\"format\":{\"id\":\"number\",\"params\":{\"pattern\":\"0,0\"}},\"params\":{\"defaultYExtents\":false,\"scale\":{\"type\":\"linear\",\"mode\":\"normal\"}}}]}},\"aggs\":[{\"id\":\"1\",\"enabled\":true,\"type\":\"count\",\"schema\":\"metric\",\"params\":{}},{\"id\":\"2\",\"enabled\":true,\"type\":\"terms\",\"schema\":\"segment\",\"params\":{\"field\":\"host.ip\",\"size\":10,\"order\":\"desc\",\"orderBy\":\"1\",\"otherBucket\":false,\"otherBucketLabel\":\"Other\",\"missingBucket\":false,\"missingBucketLabel\":\"Missing\"}}]}",
+        "uiStateJSON": "{}",
+        "description": "",
+        "version": 1,
+        "kibanaSavedObjectMeta": {
+          "searchSourceJSON": "{\"highlightAll\":true,\"version\":true,\"query\":{\"language\":\"kuery\",\"query\":\"*\"},\"filter\":[]}"
+        }
+      },
+      "references": []
+    },
+    {
+      "id": "live-syslog-stream",
+      "type": "visualization",
+      "attributes": {
+        "title": "Live Syslog Stream",
+        "visState": "{\"title\":\"Live Syslog Stream\",\"type\":\"table\",\"params\":{\"perPage\":10,\"showPartialRows\":false,\"showMeticsAtAllLevels\":false,\"sort\":{\"columnIndex\":null,\"direction\":null},\"showTotal\":false,\"showToolbar\":true,\"totalFunc\":\"sum\"},\"aggs\":[{\"id\":\"1\",\"enabled\":true,\"type\":\"count\",\"schema\":\"metric\",\"params\":{\"customLabel\":\"Count\"}},{\"id\":\"2\",\"enabled\":true,\"type\":\"terms\",\"schema\":\"bucket\",\"params\":{\"field\":\"vendor\",\"size\":10,\"order\":\"desc\",\"orderBy\":\"1\",\"otherBucket\":false,\"otherBucketLabel\":\"Other\",\"missingBucket\":false,\"missingBucketLabel\":\"Missing\",\"customLabel\":\"Vendor\"}},{\"id\":\"3\",\"enabled\":true,\"type\":\"terms\",\"schema\":\"bucket\",\"params\":{\"field\":\"@timestamp\",\"size\":10,\"order\":\"desc\",\"orderBy\":\"_key\",\"otherBucket\":false,\"otherBucketLabel\":\"Other\",\"missingBucket\":false,\"missingBucketLabel\":\"Missing\",\"customLabel\":\"Timestamp\"}},{\"id\":\"4\",\"enabled\":true,\"type\":\"terms\",\"schema\":\"bucket\",\"params\":{\"field\":\"message\",\"size\":5,\"order\":\"desc\",\"orderBy\":\"1\",\"otherBucket\":false,\"otherBucketLabel\":\"Other\",\"missingBucket\":false,\"missingBucketLabel\":\"Missing\",\"customLabel\":\"Message\"}}]}",
+        "uiStateJSON": "{}",
+        "description": "",
+        "version": 1,
+        "kibanaSavedObjectMeta": {
+          "searchSourceJSON": "{\"highlightAll\":true,\"version\":true,\"query\":{\"language\":\"kuery\",\"query\":\"*\"},\"filter\":[]}"
+        }
+      },
+      "references": []
+    },
+    {
+      "id": "fortinet-stats",
+      "type": "visualization",
+      "attributes": {
+        "title": "Fortinet Stats",
+        "visState": "{\"title\":\"Fortinet Stats\",\"type\":\"metric\",\"params\":{\"fontSize\":60,\"addTooltip\":true,\"addLegend\":false,\"type\":\"gauge\",\"gauge\":{\"percentageMode\":false,\"colorSchema\":\"Green to Red\",\"colorsRange\":[{\"from\":0,\"to\":100}],\"invertColors\":false,\"labels\":{\"show\":true,\"color\":\"black\"},\"scale\":{\"show\":true,\"labels\":{\"bottom\":false},\"color\":\"rgba(105,112,125,0.2)\"},\"type\":\"meter\",\"style\":{\"bgWidth\":0.9,\"width\":0.64,\"mask\":false,\"bgMask\":false,\"maskBars\":false,\"bgFill\":\"rgba(105,112,125,0.2)\",\"bgColor\":false,\"subText\":\"\",\"fontSize\":60,\"subColor\":\"rgba(105,112,125,0.2)\"},\"gaugeType\":\"Arc\",\"extendRange\":true,\"back\":false}}},\"aggs\":[{\"id\":\"1\",\"enabled\":true,\"type\":\"count\",\"schema\":\"metric\",\"params\":{\"customLabel\":\"Fortinet Messages\"}}]}",
+        "uiStateJSON": "{}",
+        "description": "",
+        "version": 1,
+        "kibanaSavedObjectMeta": {
+          "searchSourceJSON": "{\"highlightAll\":true,\"version\":true,\"query\":{\"language\":\"kuery\",\"query\":\"vendor: fortinet\"},\"filter\":[]}"
+        }
+      },
+      "references": []
+    },
+    {
+      "id": "cisco-stats",
+      "type": "visualization",
+      "attributes": {
+        "title": "Cisco Stats",
+        "visState": "{\"title\":\"Cisco Stats\",\"type\":\"metric\",\"params\":{\"fontSize\":60,\"addTooltip\":true,\"addLegend\":false,\"type\":\"gauge\",\"gauge\":{\"percentageMode\":false,\"colorSchema\":\"Green to Red\",\"colorsRange\":[{\"from\":0,\"to\":100}],\"invertColors\":false,\"labels\":{\"show\":true,\"color\":\"black\"},\"scale\":{\"show\":true,\"labels\":{\"bottom\":false},\"color\":\"rgba(105,112,125,0.2)\"},\"type\":\"meter\",\"style\":{\"bgWidth\":0.9,\"width\":0.64,\"mask\":false,\"bgMask\":false,\"maskBars\":false,\"bgFill\":\"rgba(105,112,125,0.2)\",\"bgColor\":false,\"subText\":\"\",\"fontSize\":60,\"subColor\":\"rgba(105,112,125,0.2)\"},\"gaugeType\":\"Arc\",\"extendRange\":true,\"back\":false}}},\"aggs\":[{\"id\":\"1\",\"enabled\":true,\"type\":\"count\",\"schema\":\"metric\",\"params\":{\"customLabel\":\"Cisco Messages\"}}]}",
+        "uiStateJSON": "{}",
+        "description": "",
+        "version": 1,
+        "kibanaSavedObjectMeta": {
+          "searchSourceJSON": "{\"highlightAll\":true,\"version\":true,\"query\":{\"language\":\"kuery\",\"query\":\"vendor: cisco\"},\"filter\":[]}"
+        }
+      },
+      "references": []
+    },
+    {
+      "id": "crowdstrike-stats",
+      "type": "visualization",
+      "attributes": {
+        "title": "CrowdStrike Stats",
+        "visState": "{\"title\":\"CrowdStrike Stats\",\"type\":\"metric\",\"params\":{\"fontSize\":60,\"addTooltip\":true,\"addLegend\":false,\"type\":\"gauge\",\"gauge\":{\"percentageMode\":false,\"colorSchema\":\"Green to Red\",\"colorsRange\":[{\"from\":0,\"to\":100}],\"invertColors\":false,\"labels\":{\"show\":true,\"color\":\"black\"},\"scale\":{\"show\":true,\"labels\":{\"bottom\":false},\"color\":\"rgba(105,112,125,0.2)\"},\"type\":\"meter\",\"style\":{\"bgWidth\":0.9,\"width\":0.64,\"mask\":false,\"bgMask\":false,\"maskBars\":false,\"bgFill\":\"rgba(105,112,125,0.2)\",\"bgColor\":false,\"subText\":\"\",\"fontSize\":60,\"subColor\":\"rgba(105,112,125,0.2)\"},\"gaugeType\":\"Arc\",\"extendRange\":true,\"back\":false}}},\"aggs\":[{\"id\":\"1\",\"enabled\":true,\"type\":\"count\",\"schema\":\"metric\",\"params\":{\"customLabel\":\"CrowdStrike Messages\"}}]}",
+        "uiStateJSON": "{}",
+        "description": "",
+        "version": 1,
+        "kibanaSavedObjectMeta": {
+          "searchSourceJSON": "{\"highlightAll\":true,\"version\":true,\"query\":{\"language\":\"kuery\",\"query\":\"vendor: crowdstrike\"},\"filter\":[]}"
+        }
+      },
+      "references": []
+    },
+    {
+      "id": "okta-stats",
+      "type": "visualization",
+      "attributes": {
+        "title": "Okta Stats",
+        "visState": "{\"title\":\"Okta Stats\",\"type\":\"metric\",\"params\":{\"fontSize\":60,\"addTooltip\":true,\"addLegend\":false,\"type\":\"gauge\",\"gauge\":{\"percentageMode\":false,\"colorSchema\":\"Green to Red\",\"colorsRange\":[{\"from\":0,\"to\":100}],\"invertColors\":false,\"labels\":{\"show\":true,\"color\":\"black\"},\"scale\":{\"show\":true,\"labels\":{\"bottom\":false},\"color\":\"rgba(105,112,125,0.2)\"},\"type\":\"meter\",\"style\":{\"bgWidth\":0.9,\"width\":0.64,\"mask\":false,\"bgMask\":false,\"maskBars\":false,\"bgFill\":\"rgba(105,112,125,0.2)\",\"bgColor\":false,\"subText\":\"\",\"fontSize\":60,\"subColor\":\"rgba(105,112,125,0.2)\"},\"gaugeType\":\"Arc\",\"extendRange\":true,\"back\":false}}},\"aggs\":[{\"id\":\"1\",\"enabled\":true,\"type\":\"count\",\"schema\":\"metric\",\"params\":{\"customLabel\":\"Okta Messages\"}}]}",
+        "uiStateJSON": "{}",
+        "description": "",
+        "version": 1,
+        "kibanaSavedObjectMeta": {
+          "searchSourceJSON": "{\"highlightAll\":true,\"version\":true,\"query\":{\"language\":\"kuery\",\"query\":\"vendor: okta\"},\"filter\":[]}"
+        }
+      },
+      "references": []
+    },
+    {
+      "id": "snort-stats",
+      "type": "visualization",
+      "attributes": {
+        "title": "Snort Stats",
+        "visState": "{\"title\":\"Snort Stats\",\"type\":\"metric\",\"params\":{\"fontSize\":60,\"addTooltip\":true,\"addLegend\":false,\"type\":\"gauge\",\"gauge\":{\"percentageMode\":false,\"colorSchema\":\"Green to Red\",\"colorsRange\":[{\"from\":0,\"to\":100}],\"invertColors\":false,\"labels\":{\"show\":true,\"color\":\"black\"},\"scale\":{\"show\":true,\"labels\":{\"bottom\":false},\"color\":\"rgba(105,112,125,0.2)\"},\"type\":\"meter\",\"style\":{\"bgWidth\":0.9,\"width\":0.64,\"mask\":false,\"bgMask\":false,\"maskBars\":false,\"bgFill\":\"rgba(105,112,125,0.2)\",\"bgColor\":false,\"subText\":\"\",\"fontSize\":60,\"subColor\":\"rgba(105,112,125,0.2)\"},\"gaugeType\":\"Arc\",\"extendRange\":true,\"back\":false}}},\"aggs\":[{\"id\":\"1\",\"enabled\":true,\"type\":\"count\",\"schema\":\"metric\",\"params\":{\"customLabel\":\"Snort Messages\"}}]}",
+        "uiStateJSON": "{}",
+        "description": "",
+        "version": 1,
+        "kibanaSavedObjectMeta": {
+          "searchSourceJSON": "{\"highlightAll\":true,\"version\":true,\"query\":{\"language\":\"kuery\",\"query\":\"vendor: snort\"},\"filter\":[]}"
+        }
+      },
+      "references": []
+    },
+    {
+      "id": "suricata-stats",
+      "type": "visualization",
+      "attributes": {
+        "title": "Suricata Stats",
+        "visState": "{\"title\":\"Suricata Stats\",\"type\":\"metric\",\"params\":{\"fontSize\":60,\"addTooltip\":true,\"addLegend\":false,\"type\":\"gauge\",\"gauge\":{\"percentageMode\":false,\"colorSchema\":\"Green to Red\",\"colorsRange\":[{\"from\":0,\"to\":100}],\"invertColors\":false,\"labels\":{\"show\":true,\"color\":\"black\"},\"scale\":{\"show\":true,\"labels\":{\"bottom\":false},\"color\":\"rgba(105,112,125,0.2)\"},\"type\":\"meter\",\"style\":{\"bgWidth\":0.9,\"width\":0.64,\"mask\":false,\"bgMask\":false,\"maskBars\":false,\"bgFill\":\"rgba(105,112,125,0.2)\",\"bgColor\":false,\"subText\":\"\",\"fontSize\":60,\"subColor\":\"rgba(105,112,125,0.2)\"},\"gaugeType\":\"Arc\",\"extendRange\":true,\"back\":false}}},\"aggs\":[{\"id\":\"1\",\"enabled\":true,\"type\":\"count\",\"schema\":\"metric\",\"params\":{\"customLabel\":\"Suricata Messages\"}}]}",
+        "uiStateJSON": "{}",
+        "description": "",
+        "version": 1,
+        "kibanaSavedObjectMeta": {
+          "searchSourceJSON": "{\"highlightAll\":true,\"version\":true,\"query\":{\"language\":\"kuery\",\"query\":\"vendor: suricata\"},\"filter\":[]}"
+        }
+      },
+      "references": []
+    }
+  ]
+} 

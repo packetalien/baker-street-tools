@@ -1,0 +1,10 @@
+10001,HTTP.URI.SQL.Injection
+10002,HTTP.Cookie.SQL.Injection
+10003,HTTP.URI.XSS
+10004,HTTP.Header.SQL.Injection
+10005,HTTP.Evasion.Directory.Traversal
+10006,FTP.Overflow.Command
+10007,SSH.Overflow.Command
+10008,DNS.Overflow.Query
+10009,SMTP.Overflow.Command
+10010,IMAP.Overflow.Command

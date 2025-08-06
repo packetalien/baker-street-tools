@@ -1,0 +1,158 @@
+# Baker Street Irregulars - Development Notes
+# Tool: Syslog Traffic Generator
+# Location: C:\Users\Richard\mothership\baker-street-tools\baker-street-irregulars\
+
+tool_info:
+  name: "Baker Street Irregulars"
+  description: "Sophisticated syslog traffic generator inspired by Sherlock Holmes' street children intelligence network"
+  version: "1.0.0"
+  author: "Baker Street Labs"
+  created_date: "2025-08-03"
+  status: "Migrated - Ready for Development"
+
+architecture:
+  modular_system: true
+  base_generator: "generators/base_generator.py"
+  vendor_generators:
+    - "generators/fortinet_generator.py"
+    - "generators/cisco_generator.py"
+    - "generators/crowdstrike_generator.py"
+    - "generators/okta_generator.py"
+  utilities:
+    - "utils/output_handler.py"
+  data_directory: "data/"
+
+features:
+  rfc_5424_compliant: true
+  output_formats:
+    - "default"
+    - "cef"
+    - "json"
+    - "csv"
+  output_destinations:
+    - "stdout"
+    - "file"
+    - "udp"
+    - "tcp"
+  vendors_supported:
+    - "fortinet"
+    - "cisco"
+    - "crowdstrike"
+    - "okta"
+
+migration_status:
+  completed: true
+  date: "2025-08-03"
+  source_repository: "data_simulator"
+  destination: "baker-street-tools/baker-street-irregulars"
+  files_migrated:
+    - "generators/"
+    - "utils/"
+    - "data/"
+    - "config.json"
+    - "README_syslog_simulator.md"
+  files_excluded:
+    - "all_data_simulator.py"
+    - "data_simulation.py"
+    - "forti_data_simulator.py"
+    - "cisco_data_simulator.py"
+    - "crowdstrike_data_simulator.py"
+    - "legacy/"
+
+development_tasks:
+  pending:
+    - "Test all generators with new architecture"
+    - "Add unit tests for each generator"
+    - "Create integration tests"
+    - "Add logging configuration"
+    - "Add vendor-specific configuration options"
+    - "Create Docker containerization"
+    - "Add CI/CD pipeline configuration"
+
+  completed:
+    - "Migrate modular generator system"
+    - "Migrate utility modules"
+    - "Migrate data files"
+    - "Create comprehensive README.md"
+    - "Create changes.md documentation"
+    - "Establish Sherlock Holmes theme"
+    - "Create main syslog_simulator.py script"
+    - "Implement command-line argument parsing"
+    - "Create comprehensive roadmap.md"
+    - "Create vendor analysis report"
+    - "Complete code audit and assessment"
+
+data_files:
+  ips.txt: "IP addresses and threat signatures"
+  ports.txt: "Port numbers and services"
+  useragents.txt: "User agent strings"
+  usershostsips.txt: "User and host information"
+  users_ssh.csv: "SSH user data"
+  threatid.txt: "Threat IDs and descriptions"
+  crowstrike_threats.txt: "CrowdStrike threat names"
+  ipssignatures.txt: "Cisco IPS signatures"
+  URIs.txt: "URI paths"
+  webpath.txt: "Web paths"
+
+configuration:
+  config_file: "config.json"
+  broker_ip: "192.168.1.100"
+  broker_port: "514"
+  default_count: 10
+  default_format: "default"
+  default_output: "stdout"
+
+security_considerations:
+  no_external_dependencies: true
+  standard_python_libraries_only: true
+  realistic_but_safe_data: true
+  no_actual_authentication: true
+  testing_environment_only: true
+
+performance_notes:
+  efficient_data_caching: true
+  minimal_memory_footprint: true
+  fast_random_generation: true
+  high_volume_optimized: true
+
+integration_notes:
+  baker_street_labs_ecosystem: true
+  modular_architecture: true
+  easy_vendor_addition: true
+  consistent_documentation: true
+
+future_enhancements:
+  - "Add more vendors (Palo Alto, Check Point, etc.)"
+  - "Implement real-time streaming"
+  - "Add web interface for configuration"
+  - "Create REST API for remote control"
+  - "Add support for custom data sources"
+  - "Implement rate limiting and throttling"
+  - "Add support for encrypted syslog"
+  - "Create Kubernetes deployment manifests"
+
+testing_strategy:
+  unit_tests: "Need to create"
+  integration_tests: "Need to create"
+  performance_tests: "Need to create"
+  vendor_specific_tests: "Need to create"
+
+documentation:
+  readme_md: "Complete"
+  syslog_readme: "Migrated"
+  changes_md: "Complete"
+  api_documentation: "Need to create"
+  deployment_guide: "Need to create"
+
+notes:
+  - "Tool is ready for main script development"
+  - "All generators are modular and extensible"
+  - "Sherlock Holmes theme is consistently applied"
+  - "Configuration is JSON-based for easy modification"
+  - "No external dependencies make deployment simple"
+  - "Ready for integration into Baker Street Labs ecosystem"
+
+inspiration:
+  sherlock_holmes_quote: "The game is afoot!"
+  baker_street_irregulars: "Street children who aided Sherlock Holmes in gathering intelligence"
+  tool_purpose: "Gathering intelligence through syslog simulation" 

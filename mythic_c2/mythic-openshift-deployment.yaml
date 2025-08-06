@@ -1,0 +1,596 @@
+# Baker Street Labs - Mythic C2 OpenShift Deployment
+# Addresses issues from mythic_setup.sh with proper containerization and orchestration
+
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: mythic-c2
+  labels:
+    name: mythic-c2
+    app: mythic-c2
+    project: baker-street-labs
+---
+# Mythic PostgreSQL Database
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mythic-postgres
+  namespace: mythic-c2
+  labels:
+    app: mythic-postgres
+    component: database
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: mythic-postgres
+  template:
+    metadata:
+      labels:
+        app: mythic-postgres
+    spec:
+      containers:
+      - name: postgres
+        image: postgres:15-alpine
+        ports:
+        - containerPort: 5432
+        env:
+        - name: POSTGRES_DB
+          value: "mythic_db"
+        - name: POSTGRES_USER
+          value: "mythic_user"
+        - name: POSTGRES_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: mythic-secrets
+              key: postgres-password
+        volumeMounts:
+        - name: postgres-data
+          mountPath: /var/lib/postgresql/data
+        resources:
+          requests:
+            memory: "1Gi"
+            cpu: "500m"
+          limits:
+            memory: "2Gi"
+            cpu: "1000m"
+        securityContext:
+          runAsUser: 999
+          runAsGroup: 999
+          fsGroup: 999
+      volumes:
+      - name: postgres-data
+        persistentVolumeClaim:
+          claimName: mythic-postgres-pvc
+---
+# Mythic RabbitMQ Message Queue
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mythic-rabbitmq
+  namespace: mythic-c2
+  labels:
+    app: mythic-rabbitmq
+    component: message-queue
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: mythic-rabbitmq
+  template:
+    metadata:
+      labels:
+        app: mythic-rabbitmq
+    spec:
+      containers:
+      - name: rabbitmq
+        image: rabbitmq:3.12-management-alpine
+        ports:
+        - containerPort: 5672
+          name: amqp
+        - containerPort: 15672
+          name: management
+        env:
+        - name: RABBITMQ_DEFAULT_USER
+          value: "mythic_user"
+        - name: RABBITMQ_DEFAULT_PASS
+          valueFrom:
+            secretKeyRef:
+              name: mythic-secrets
+              key: rabbitmq-password
+        volumeMounts:
+        - name: rabbitmq-data
+          mountPath: /var/lib/rabbitmq
+        resources:
+          requests:
+            memory: "512Mi"
+            cpu: "250m"
+          limits:
+            memory: "1Gi"
+            cpu: "500m"
+        securityContext:
+          runAsUser: 999
+          runAsGroup: 999
+          fsGroup: 999
+      volumes:
+      - name: rabbitmq-data
+        persistentVolumeClaim:
+          claimName: mythic-rabbitmq-pvc
+---
+# Mythic Go Server (Main Backend)
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mythic-server
+  namespace: mythic-c2
+  labels:
+    app: mythic-server
+    component: backend
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: mythic-server
+  template:
+    metadata:
+      labels:
+        app: mythic-server
+    spec:
+      containers:
+      - name: mythic-server
+        image: itsafeaturemythic/mythic_server:latest
+        ports:
+        - containerPort: 7443
+          name: https
+        - containerPort: 8080
+          name: http
+        env:
+        - name: MYTHIC_SERVER_HOST
+          value: "0.0.0.0"
+        - name: MYTHIC_SERVER_PORT
+          value: "7443"
+        - name: MYTHIC_SERVER_GRPC_PORT
+          value: "17443"
+        - name: MYTHIC_SERVER_GRPC_HOST
+          value: "0.0.0.0"
+        - name: RABBITMQ_HOST
+          value: "mythic-rabbitmq-service"
+        - name: RABBITMQ_PORT
+          value: "5672"
+        - name: RABBITMQ_USER
+          value: "mythic_user"
+        - name: RABBITMQ_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: mythic-secrets
+              key: rabbitmq-password
+        - name: POSTGRES_HOST
+          value: "mythic-postgres-service"
+        - name: POSTGRES_PORT
+          value: "5432"
+        - name: POSTGRES_DB
+          value: "mythic_db"
+        - name: POSTGRES_USER
+          value: "mythic_user"
+        - name: POSTGRES_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: mythic-secrets
+              key: postgres-password
+        volumeMounts:
+        - name: mythic-data
+          mountPath: /app/uploaded_files
+        - name: mythic-config
+          mountPath: /app/config
+        resources:
+          requests:
+            memory: "2Gi"
+            cpu: "1000m"
+          limits:
+            memory: "4Gi"
+            cpu: "2000m"
+        securityContext:
+          runAsUser: 1000
+          runAsGroup: 1000
+          fsGroup: 1000
+        livenessProbe:
+          httpGet:
+            path: /health
+            port: 8080
+          initialDelaySeconds: 30
+          periodSeconds: 10
+        readinessProbe:
+          httpGet:
+            path: /ready
+            port: 8080
+          initialDelaySeconds: 10
+          periodSeconds: 5
+      volumes:
+      - name: mythic-data
+        persistentVolumeClaim:
+          claimName: mythic-data-pvc
+      - name: mythic-config
+        configMap:
+          name: mythic-config
+---
+# Mythic React UI
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mythic-ui
+  namespace: mythic-c2
+  labels:
+    app: mythic-ui
+    component: frontend
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: mythic-ui
+  template:
+    metadata:
+      labels:
+        app: mythic-ui
+    spec:
+      containers:
+      - name: mythic-ui
+        image: itsafeaturemythic/mythic_react:latest
+        ports:
+        - containerPort: 3000
+          name: http
+        env:
+        - name: REACT_APP_MYTHIC_API_HOST
+          value: "mythic-server-service"
+        - name: REACT_APP_MYTHIC_API_PORT
+          value: "7443"
+        - name: REACT_APP_MYTHIC_API_GRPC_HOST
+          value: "mythic-server-service"
+        - name: REACT_APP_MYTHIC_API_GRPC_PORT
+          value: "17443"
+        resources:
+          requests:
+            memory: "512Mi"
+            cpu: "250m"
+          limits:
+            memory: "1Gi"
+            cpu: "500m"
+        securityContext:
+          runAsUser: 1000
+          runAsGroup: 1000
+          fsGroup: 1000
+        livenessProbe:
+          httpGet:
+            path: /
+            port: 3000
+          initialDelaySeconds: 30
+          periodSeconds: 10
+        readinessProbe:
+          httpGet:
+            path: /
+            port: 3000
+          initialDelaySeconds: 10
+          periodSeconds: 5
+---
+# Mythic Nginx Reverse Proxy
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mythic-nginx
+  namespace: mythic-c2
+  labels:
+    app: mythic-nginx
+    component: proxy
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: mythic-nginx
+  template:
+    metadata:
+      labels:
+        app: mythic-nginx
+    spec:
+      containers:
+      - name: nginx
+        image: nginx:alpine
+        ports:
+        - containerPort: 80
+          name: http
+        - containerPort: 443
+          name: https
+        volumeMounts:
+        - name: nginx-config
+          mountPath: /etc/nginx/nginx.conf
+          subPath: nginx.conf
+        - name: nginx-ssl
+          mountPath: /etc/nginx/ssl
+        resources:
+          requests:
+            memory: "128Mi"
+            cpu: "100m"
+          limits:
+            memory: "256Mi"
+            cpu: "200m"
+        securityContext:
+          runAsUser: 101
+          runAsGroup: 101
+          fsGroup: 101
+      volumes:
+      - name: nginx-config
+        configMap:
+          name: nginx-config
+      - name: nginx-ssl
+        secret:
+          secretName: nginx-ssl-cert
+---
+# Services
+apiVersion: v1
+kind: Service
+metadata:
+  name: mythic-postgres-service
+  namespace: mythic-c2
+spec:
+  selector:
+    app: mythic-postgres
+  ports:
+  - name: postgres
+    port: 5432
+    targetPort: 5432
+  type: ClusterIP
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: mythic-rabbitmq-service
+  namespace: mythic-c2
+spec:
+  selector:
+    app: mythic-rabbitmq
+  ports:
+  - name: amqp
+    port: 5672
+    targetPort: 5672
+  - name: management
+    port: 15672
+    targetPort: 15672
+  type: ClusterIP
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: mythic-server-service
+  namespace: mythic-c2
+spec:
+  selector:
+    app: mythic-server
+  ports:
+  - name: https
+    port: 7443
+    targetPort: 7443
+  - name: http
+    port: 8080
+    targetPort: 8080
+  type: ClusterIP
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: mythic-ui-service
+  namespace: mythic-c2
+spec:
+  selector:
+    app: mythic-ui
+  ports:
+  - name: http
+    port: 3000
+    targetPort: 3000
+  type: ClusterIP
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: mythic-nginx-service
+  namespace: mythic-c2
+spec:
+  selector:
+    app: mythic-nginx
+  ports:
+  - name: http
+    port: 80
+    targetPort: 80
+  - name: https
+    port: 443
+    targetPort: 443
+  type: ClusterIP
+---
+# OpenShift Route
+apiVersion: route.openshift.io/v1
+kind: Route
+metadata:
+  name: mythic-c2-route
+  namespace: mythic-c2
+spec:
+  host: mythic-c2.baker-street-labs.apps.openshift.example.com
+  to:
+    kind: Service
+    name: mythic-nginx-service
+    weight: 100
+  port:
+    targetPort: 80
+  tls:
+    termination: edge
+    insecureEdgeTerminationPolicy: Redirect
+---
+# Persistent Volume Claims
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: mythic-postgres-pvc
+  namespace: mythic-c2
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 20Gi
+  storageClassName: fast-ssd
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: mythic-rabbitmq-pvc
+  namespace: mythic-c2
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 10Gi
+  storageClassName: fast-ssd
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: mythic-data-pvc
+  namespace: mythic-c2
+spec:
+  accessModes:
+    - ReadWriteMany
+  resources:
+    requests:
+      storage: 50Gi
+  storageClassName: fast-ssd
+---
+# Secrets
+apiVersion: v1
+kind: Secret
+metadata:
+  name: mythic-secrets
+  namespace: mythic-c2
+type: Opaque
+data:
+  postgres-password: bXl0aGljX3NlY3JldF9wYXNzd29yZA==  # base64 encoded
+  rabbitmq-password: bXl0aGljX3JhYmJpdG1xX3Bhc3N3b3Jk  # base64 encoded
+---
+# ConfigMaps
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: mythic-config
+  namespace: mythic-c2
+data:
+  mythic.conf: |
+    [mythic_server]
+    host = 0.0.0.0
+    port = 7443
+    grpc_port = 17443
+    grpc_host = 0.0.0.0
+    
+    [postgres]
+    host = mythic-postgres-service
+    port = 5432
+    database = mythic_db
+    user = mythic_user
+    
+    [rabbitmq]
+    host = mythic-rabbitmq-service
+    port = 5672
+    user = mythic_user
+    
+    [logging]
+    level = info
+    file = /app/logs/mythic.log
+    
+    [security]
+    jwt_secret = mythic_jwt_secret_key
+    admin_password = mythic_admin_password
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: nginx-config
+  namespace: mythic-c2
+data:
+  nginx.conf: |
+    events {
+      worker_connections 1024;
+    }
+    
+    http {
+      upstream mythic_ui {
+        server mythic-ui-service:3000;
+      }
+      
+      upstream mythic_server {
+        server mythic-server-service:7443;
+      }
+      
+      server {
+        listen 80;
+        server_name mythic-c2.baker-street-labs.apps.openshift.example.com;
+        
+        location / {
+          proxy_pass http://mythic_ui;
+          proxy_set_header Host $host;
+          proxy_set_header X-Real-IP $remote_addr;
+          proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+          proxy_set_header X-Forwarded-Proto $scheme;
+        }
+        
+        location /api/ {
+          proxy_pass https://mythic_server/;
+          proxy_set_header Host $host;
+          proxy_set_header X-Real-IP $remote_addr;
+          proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+          proxy_set_header X-Forwarded-Proto $scheme;
+          proxy_ssl_verify off;
+        }
+      }
+    }
+---
+# Network Policies
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: mythic-network-policy
+  namespace: mythic-c2
+spec:
+  podSelector:
+    matchLabels:
+      app: mythic-c2
+  policyTypes:
+  - Ingress
+  - Egress
+  ingress:
+  - from:
+    - namespaceSelector:
+        matchLabels:
+          name: baker-street-labs
+    ports:
+    - protocol: TCP
+      port: 80
+    - protocol: TCP
+      port: 443
+    - protocol: TCP
+      port: 7443
+  egress:
+  - to:
+    - podSelector:
+        matchLabels:
+          app: mythic-postgres
+    ports:
+    - protocol: TCP
+      port: 5432
+  - to:
+    - podSelector:
+        matchLabels:
+          app: mythic-rabbitmq
+    ports:
+    - protocol: TCP
+      port: 5672
+  - to: []
+    ports:
+    - protocol: TCP
+      port: 53
+    - protocol: UDP
+      port: 53 

@@ -1,0 +1,5 @@
+APP-DETECT VNC server response
+MALWARE-CNC Win.Trojan.Zeus variant outbound connection
+EXPLOIT-KIT Blackhole exploit kit JavaScript carat string splitting with hostile applet
+FILE-IDENTIFY Microsoft Compound File Binary v3 file magic detected
+INDICATOR-COMPROMISE Invalid URL

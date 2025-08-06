@@ -1,0 +1,134 @@
+# Syslog Port Mapping Configuration - Baker Street Labs
+# This file defines the port mapping for each vendor's syslog traffic
+
+vendors:
+  fortinet:
+    port: 5140
+    format: cef
+    filebeat_module: fortinet
+    description: "Fortinet UTM events and threat detection"
+    sample_message: "CEF:0|Fortinet|FortiGate|v6.4.0|0000000013|virus:av|6|src=192.168.1.100 dst=10.0.0.50 spt=12345 dpt=80 proto=tcp act=blocked cn1=0 cn2=0 cs1=test cs2=test cs3=test cs4=test cs5=test cs6=test rt=Aug 05 2025 13:30:00"
+
+  cisco:
+    port: 5141
+    format: cef
+    filebeat_module: cisco
+    description: "Cisco ASA and network security events"
+    sample_message: "CEF:0|Cisco|ASA|9.8.2|106015|Deny TCP (no connection) from 192.168.1.100/12345 to 10.0.0.50/80"
+
+  crowdstrike:
+    port: 5142
+    format: json
+    filebeat_module: crowdstrike
+    description: "CrowdStrike Falcon threat detection and host events"
+    sample_message: '{"timestamp":"2025-08-05T13:30:00Z","eventType":"DetectionSummaryEvent","aid":"1234567890abcdef","ComputerName":"DESKTOP-ABC123","UserName":"john.doe","DetectName":"Malware.BadThing","Severity":3}'
+
+  okta:
+    port: 5143
+    format: json
+    filebeat_module: okta
+    description: "Okta authentication and user lifecycle events"
+    sample_message: '{"actor":{"id":"00u1a2b3c4d5e6f7g8h9","type":"User","alternateId":"john.doe@company.com"},"client":{"userAgent":{"browser":"CHROME","os":"WINDOWS"},"ipAddress":"192.168.1.100"},"eventId":"evt1234567890abcdef","eventType":"user.session.start","outcome":{"result":"SUCCESS"},"published":"2025-08-05T13:30:00.000Z","target":[{"id":"00u1a2b3c4d5e6f7g8h9","type":"User","alternateId":"john.doe@company.com"}]}'
+
+  snort:
+    port: 5144
+    format: default
+    filebeat_module: snort
+    description: "Snort IDS/IPS alerts and network monitoring"
+    sample_message: "[**] [1:1000001:1] ICMP test detected [**] [Classification: (null)] [Priority: 0] {ICMP} 192.168.1.100 -> 10.0.0.50"
+
+  suricata:
+    port: 5145
+    format: eve
+    filebeat_module: suricata
+    description: "Suricata IDS/IPS events in EVE format"
+    sample_message: '{"timestamp":"2025-08-05T13:30:00.123456+0000","event_type":"alert","alert":{"signature":"ET MALWARE Suspicious User-Agent","signature_id":2000001,"gid":1,"rev":1,"category":"Malware","severity":2},"flow_id":1234567890,"in_iface":"eth0","event_type":"alert","src_ip":"192.168.1.100","src_port":12345,"dest_ip":"10.0.0.50","dest_port":80,"proto":"TCP","app_proto":"http"}'
+
+  zeek:
+    port: 5146
+    format: json
+    filebeat_module: zeek
+    description: "Zeek network security monitoring logs"
+    sample_message: '{"ts":1628166600.123456,"uid":"C1234567890abcdef","id.orig_h":"192.168.1.100","id.orig_p":12345,"id.resp_h":"10.0.0.50","id.resp_p":80,"proto":"tcp","service":"http","duration":1.234,"orig_bytes":1024,"resp_bytes":2048,"conn_state":"SF","local_orig":false,"local_resp":false,"missed_bytes":0,"history":"ShAdDafF","orig_pkts":10,"orig_ip_bytes":1200,"resp_pkts":8,"resp_ip_bytes":1600}'
+
+  pfsense:
+    port: 5147
+    format: default
+    custom_parsing: true
+    description: "pfSense firewall and network security events"
+    sample_message: "Aug 05 13:30:00 pfSense filterlog: 0,,,0,em0,match,block,in,4,0x0,,64,0,0,DF,6,tcp,60,192.168.1.100,10.0.0.50,12345,80,0,S,1234567890,1234567890,65535,0,"
+
+  ossec:
+    port: 5148
+    format: default
+    custom_parsing: true
+    description: "OSSEC host-based intrusion detection events"
+    sample_message: "Aug 05 13:30:00 hostname ossec: Alert Level: 3; Rule: 1002; Location: (local) 192.168.1.100->/var/log/auth.log; srcip: 192.168.1.100; Aug 05 13:30:00 hostname sshd[12345]: Failed password for invalid user admin from 192.168.1.100 port 12345 ssh2"
+
+# Global Configuration
+global:
+  default_retention_days: 30
+  batch_size: 1000
+  flush_interval_seconds: 10
+  max_message_size: 8192
+  enable_ssl: false
+  enable_compression: false
+
+# Network Configuration
+network:
+  bind_address: "0.0.0.0"
+  max_connections: 1000
+  connection_timeout: 30
+  read_timeout: 60
+
+# Logging Configuration
+logging:
+  level: "info"
+  format: "json"
+  output: "stdout"
+  file_path: "/var/log/syslog-manager.log"
+  max_size: "100MB"
+  max_files: 5
+
+# Elasticsearch Configuration
+elasticsearch:
+  url: "http://172.16.254.103:9200"
+  username: ""
+  password: ""
+  index_prefix: "syslog"
+  index_pattern: "%{vendor}-%{+yyyy.MM.dd}"
+  bulk_size: 1000
+  bulk_timeout: "10s"
+
+# Kibana Configuration
+kibana:
+  url: "http://172.16.254.103:5601"
+  username: ""
+  password: ""
+  dashboard_prefix: "syslog"
+
+# Filebeat Integration
+filebeat:
+  enabled: true
+  modules:
+    - fortinet
+    - cisco
+    - crowdstrike
+    - okta
+    - snort
+    - suricata
+    - zeek
+  custom_parsers:
+    pfsense:
+      grok_pattern: "%{SYSLOGTIMESTAMP:timestamp} %{DATA:hostname} %{DATA:program}: %{GREEDYDATA:message}"
+    ossec:
+      grok_pattern: "%{SYSLOGTIMESTAMP:timestamp} %{DATA:hostname} %{DATA:program}: Alert Level: %{NUMBER:alert_level}; Rule: %{NUMBER:rule_id}; Location: %{GREEDYDATA:location}; %{GREEDYDATA:details}"
+
+# Broker VM Mode Configuration
+broker_mode:
+  enabled: true
+  port: 5000
+  elasticsearch_url: "http://172.16.254.103:9200"
+  log_retention_days: 30
+  batch_size: 1000
+  flush_interval_seconds: 10 

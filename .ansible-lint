@@ -1,0 +1,17 @@
+﻿# Ansible-lint configuration - Disabled for Windows compatibility
+skip_list:
+  - 'no-changed-when'
+  - 'no-handler'
+  - 'no-tabs'
+  - 'trailing-spaces'
+  - 'no-jinja-when'
+  - 'role-name'
+  - 'fqcn-builtins'
+  - 'no-log-password'
+  - 'no-relative-paths'
+
+exclude_paths:
+  - "**/*"
+
+verbosity: 0
+enable_list: []

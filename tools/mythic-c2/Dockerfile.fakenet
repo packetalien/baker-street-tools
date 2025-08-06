@@ -1,0 +1,234 @@
+# Baker Street Labs - FakeNet API Dockerfile
+# "The Great Library" - API-Driven DNS Manipulation System
+
+FROM debian:12-slim
+
+# Set metadata
+LABEL maintainer="Baker Street Labs Development Team"
+LABEL version="2.0.0"
+LABEL description="API-driven FakeNet system for dynamic DNS manipulation in cyber range environments"
+
+# Set environment variables
+ENV DEBIAN_FRONTEND=noninteractive
+ENV PYTHONUNBUFFERED=1
+ENV PYTHONDONTWRITEBYTECODE=1
+
+# Install system dependencies
+RUN apt-get update && apt-get install -y \
+    python3 \
+    python3-pip \
+    python3-venv \
+    bind9 \
+    bind9utils \
+    dnsutils \
+    redis-server \
+    curl \
+    wget \
+    vim \
+    nano \
+    && rm -rf /var/lib/apt/lists/*
+
+# Create application directory
+WORKDIR /opt/fakenet
+
+# Create necessary directories
+RUN mkdir -p \
+    /var/lib/bind \
+    /var/log/fakenet \
+    /etc/fakenet \
+    /opt/fakenet/app \
+    /opt/fakenet/config
+
+# Copy requirements first for better caching
+COPY requirements.txt /opt/fakenet/
+
+# Install Python dependencies
+RUN pip3 install --no-cache-dir -r requirements.txt
+
+# Copy application files
+COPY fakenet_api.py /opt/fakenet/app/
+COPY config/ /opt/fakenet/config/
+
+# Create fakenet user
+RUN useradd -r -s /bin/bash -d /opt/fakenet fakenet && \
+    chown -R fakenet:fakenet /opt/fakenet /var/lib/bind /var/log/fakenet /etc/fakenet
+
+# Set up BIND DNS server configuration
+RUN cat > /etc/bind/named.conf.local << 'EOF'
+# Baker Street Labs FakeNet DNS Configuration
+zone "fakenet.local" {
+    type master;
+    file "/var/lib/bind/fakenet.zone";
+    allow-transfer { none; };
+    allow-query { any; };
+};
+
+zone "malware.local" {
+    type master;
+    file "/var/lib/bind/malware.zone";
+    allow-transfer { none; };
+    allow-query { any; };
+};
+
+zone "c2.local" {
+    type master;
+    file "/var/lib/bind/c2.zone";
+    allow-transfer { none; };
+    allow-query { any; };
+};
+EOF
+
+# Create initial zone files
+RUN cat > /var/lib/bind/fakenet.zone << 'EOF'
+$TTL 300
+@ IN SOA fakenet.local. admin.fakenet.local. (
+    2023121901 ; serial
+    3600       ; refresh
+    1800       ; retry
+    1209600    ; expire
+    300        ; minimum
+)
+
+@ IN NS ns1.fakenet.local.
+@ IN A 172.21.25.40
+
+; API-driven FakeNet records will be added here
+EOF
+
+RUN cat > /var/lib/bind/malware.zone << 'EOF'
+$TTL 300
+@ IN SOA malware.local. admin.malware.local. (
+    2023121901 ; serial
+    3600       ; refresh
+    1800       ; retry
+    1209600    ; expire
+    300        ; minimum
+)
+
+@ IN NS ns1.malware.local.
+@ IN A 172.21.25.40
+
+; Malware domain records
+EOF
+
+RUN cat > /var/lib/bind/c2.zone << 'EOF'
+$TTL 300
+@ IN SOA c2.local. admin.c2.local. (
+    2023121901 ; serial
+    3600       ; refresh
+    1800       ; retry
+    1209600    ; expire
+    300        ; minimum
+)
+
+@ IN NS ns1.c2.local.
+@ IN A 172.21.25.40
+
+; C2 domain records
+EOF
+
+# Set proper permissions
+RUN chown -R bind:bind /var/lib/bind && \
+    chmod 755 /var/lib/bind && \
+    chmod 644 /var/lib/bind/*.zone
+
+# Create systemd service file for FakeNet API
+RUN cat > /etc/systemd/system/fakenet-api.service << 'EOF'
+[Unit]
+Description=Baker Street Labs FakeNet API
+After=network.target bind9.service
+Wants=bind9.service
+
+[Service]
+Type=simple
+User=fakenet
+Group=fakenet
+WorkingDirectory=/opt/fakenet
+ExecStart=/usr/bin/python3 /opt/fakenet/app/fakenet_api.py
+Restart=always
+RestartSec=10
+Environment=PYTHONPATH=/opt/fakenet
+Environment=API_SECRET_KEY=bakerstreetlabs-secret-key
+
+[Install]
+WantedBy=multi-user.target
+EOF
+
+# Create startup script
+RUN cat > /opt/fakenet/start.sh << 'EOF'
+#!/bin/bash
+
+# Start BIND DNS server
+echo "Starting BIND DNS server..."
+systemctl start bind9
+
+# Wait for BIND to be ready
+echo "Waiting for BIND DNS server to be ready..."
+until systemctl is-active --quiet bind9; do
+    sleep 1
+done
+
+# Start Redis server
+echo "Starting Redis server..."
+systemctl start redis-server
+
+# Wait for Redis to be ready
+echo "Waiting for Redis server to be ready..."
+until systemctl is-active --quiet redis-server; do
+    sleep 1
+done
+
+# Start FakeNet API
+echo "Starting FakeNet API server..."
+systemctl start fakenet-api
+
+# Keep container running
+echo "Baker Street Labs FakeNet API is running..."
+echo "API available at: http://localhost:8080"
+echo "DNS server available at: localhost:53"
+echo "Health check: curl http://localhost:8080/health"
+
+# Monitor services
+while true; do
+    if ! systemctl is-active --quiet fakenet-api; then
+        echo "FakeNet API stopped, restarting..."
+        systemctl start fakenet-api
+    fi
+    if ! systemctl is-active --quiet bind9; then
+        echo "BIND DNS server stopped, restarting..."
+        systemctl start bind9
+    fi
+    sleep 30
+done
+EOF
+
+RUN chmod +x /opt/fakenet/start.sh
+
+# Create health check script
+RUN cat > /opt/fakenet/health_check.sh << 'EOF'
+#!/bin/bash
+
+# Check if API is responding
+if curl -f http://localhost:8080/health > /dev/null 2>&1; then
+    echo "API is healthy"
+    exit 0
+else
+    echo "API is not responding"
+    exit 1
+fi
+EOF
+
+RUN chmod +x /opt/fakenet/health_check.sh
+
+# Expose ports
+EXPOSE 53/tcp 53/udp 8080
+
+# Set health check
+HEALTHCHECK --interval=30s --timeout=10s --start-period=60s --retries=3 \
+    CMD /opt/fakenet/health_check.sh
+
+# Switch to fakenet user
+USER fakenet
+
+# Set entrypoint
+ENTRYPOINT ["/opt/fakenet/start.sh"] 

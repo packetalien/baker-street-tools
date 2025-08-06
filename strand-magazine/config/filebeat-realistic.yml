@@ -1,0 +1,304 @@
+filebeat.inputs:
+- type: udp
+  host: "0.0.0.0"
+  port: 5140
+  fields:
+    vendor: "fortinet"
+    type: "syslog"
+    format: "cef"
+  fields_under_root: true
+  tags: ["fortinet", "utm", "security", "enterprise"]
+
+- type: udp
+  host: "0.0.0.0"
+  port: 5141
+  fields:
+    vendor: "cisco"
+    type: "syslog"
+    format: "cef"
+  fields_under_root: true
+  tags: ["cisco", "asa", "firewall", "network-security", "enterprise"]
+
+- type: udp
+  host: "0.0.0.0"
+  port: 5142
+  fields:
+    vendor: "crowdstrike"
+    type: "syslog"
+    format: "json"
+  fields_under_root: true
+  tags: ["crowdstrike", "endpoint", "threat-detection", "enterprise"]
+
+- type: udp
+  host: "0.0.0.0"
+  port: 5143
+  fields:
+    vendor: "okta"
+    type: "syslog"
+    format: "json"
+  fields_under_root: true
+  tags: ["okta", "authentication", "identity", "enterprise"]
+
+- type: udp
+  host: "0.0.0.0"
+  port: 5144
+  fields:
+    vendor: "snort"
+    type: "syslog"
+    format: "default"
+  fields_under_root: true
+  tags: ["snort", "ids", "ips", "network-security", "enterprise"]
+
+- type: udp
+  host: "0.0.0.0"
+  port: 5145
+  fields:
+    vendor: "suricata"
+    type: "syslog"
+    format: "eve"
+  fields_under_root: true
+  tags: ["suricata", "ids", "ips", "network-security", "enterprise"]
+
+- type: udp
+  host: "0.0.0.0"
+  port: 5146
+  fields:
+    vendor: "zeek"
+    type: "syslog"
+    format: "json"
+  fields_under_root: true
+  tags: ["zeek", "nsm", "network-security", "enterprise"]
+
+- type: udp
+  host: "0.0.0.0"
+  port: 5147
+  fields:
+    vendor: "pfsense"
+    type: "syslog"
+    format: "default"
+  fields_under_root: true
+  tags: ["pfsense", "firewall", "network-security", "enterprise"]
+
+- type: udp
+  host: "0.0.0.0"
+  port: 5148
+  fields:
+    vendor: "ossec"
+    type: "syslog"
+    format: "default"
+  fields_under_root: true
+  tags: ["ossec", "hids", "host-security", "enterprise"]
+
+processors:
+  # Override host information for realistic device characteristics
+  - script:
+      lang: javascript
+      source: >
+        function process(event) {
+          var vendor = event.Get("vendor");
+          
+          if (vendor === "cisco") {
+            // Cisco ASA device characteristics
+            event.Put("host.os.type", "cisco");
+            event.Put("host.os.name", "Cisco ASA");
+            event.Put("host.os.version", "9.8(2)");
+            event.Put("host.os.family", "cisco");
+            event.Put("host.os.platform", "ASA");
+            event.Put("host.os.codename", "ASA");
+            event.Put("host.architecture", "x86_64");
+            event.Put("host.containerized", false);
+            event.Put("host.hostname", "ASA-01-CORE");
+            event.Put("host.ip", "10.1.1.1");
+            event.Put("host.mac", "00:1B:63:84:45:E6");
+            event.Put("agent.name", "ASA-01-CORE");
+            event.Put("agent.type", "cisco");
+            event.Put("agent.version", "9.8.2");
+            event.Put("agent.hostname", "ASA-01-CORE");
+            event.Put("agent.id", "cisco-asa-01-core-001");
+          }
+          else if (vendor === "fortinet") {
+            // Fortinet FortiGate device characteristics
+            event.Put("host.os.type", "fortinet");
+            event.Put("host.os.name", "FortiOS");
+            event.Put("host.os.version", "6.4.0");
+            event.Put("host.os.family", "fortinet");
+            event.Put("host.os.platform", "FortiGate");
+            event.Put("host.os.codename", "FortiOS");
+            event.Put("host.architecture", "x86_64");
+            event.Put("host.containerized", false);
+            event.Put("host.hostname", "FGT-01-CORE");
+            event.Put("host.ip", "10.1.1.2");
+            event.Put("host.mac", "00:09:0F:84:45:E6");
+            event.Put("agent.name", "FGT-01-CORE");
+            event.Put("agent.type", "fortinet");
+            event.Put("agent.version", "6.4.0");
+            event.Put("agent.hostname", "FGT-01-CORE");
+            event.Put("agent.id", "fortinet-fgt-01-core-001");
+          }
+          else if (vendor === "crowdstrike") {
+            // CrowdStrike Falcon agent characteristics
+            event.Put("host.os.type", "windows");
+            event.Put("host.os.name", "Windows");
+            event.Put("host.os.version", "10.0.19044");
+            event.Put("host.os.family", "windows");
+            event.Put("host.os.platform", "windows");
+            event.Put("host.os.codename", "Windows 10");
+            event.Put("host.architecture", "x86_64");
+            event.Put("host.containerized", false);
+            event.Put("host.hostname", "DESKTOP-ABC123");
+            event.Put("host.ip", "192.168.1.100");
+            event.Put("host.mac", "00:15:5D:84:45:E6");
+            event.Put("agent.name", "Falcon");
+            event.Put("agent.type", "crowdstrike");
+            event.Put("agent.version", "6.45.14502");
+            event.Put("agent.hostname", "DESKTOP-ABC123");
+            event.Put("agent.id", "crowdstrike-falcon-001");
+          }
+          else if (vendor === "okta") {
+            // Okta service characteristics
+            event.Put("host.os.type", "linux");
+            event.Put("host.os.name", "Ubuntu");
+            event.Put("host.os.version", "20.04.6 LTS");
+            event.Put("host.os.family", "debian");
+            event.Put("host.os.platform", "ubuntu");
+            event.Put("host.os.codename", "focal");
+            event.Put("host.architecture", "x86_64");
+            event.Put("host.containerized", false);
+            event.Put("host.hostname", "okta-prod-01");
+            event.Put("host.ip", "10.1.1.10");
+            event.Put("host.mac", "00:0D:60:84:45:E6");
+            event.Put("agent.name", "Okta");
+            event.Put("agent.type", "okta");
+            event.Put("agent.version", "2023.10.0");
+            event.Put("agent.hostname", "okta-prod-01");
+            event.Put("agent.id", "okta-service-001");
+          }
+          else if (vendor === "snort") {
+            // Snort IDS characteristics
+            event.Put("host.os.type", "linux");
+            event.Put("host.os.name", "Ubuntu");
+            event.Put("host.os.version", "20.04.6 LTS");
+            event.Put("host.os.family", "debian");
+            event.Put("host.os.platform", "ubuntu");
+            event.Put("host.os.codename", "focal");
+            event.Put("host.architecture", "x86_64");
+            event.Put("host.containerized", false);
+            event.Put("host.hostname", "snort-ids-01");
+            event.Put("host.ip", "10.1.1.20");
+            event.Put("host.mac", "00:0E:0C:84:45:E6");
+            event.Put("agent.name", "Snort");
+            event.Put("agent.type", "snort");
+            event.Put("agent.version", "2.9.20.0");
+            event.Put("agent.hostname", "snort-ids-01");
+            event.Put("agent.id", "snort-ids-001");
+          }
+          else if (vendor === "suricata") {
+            // Suricata IDS characteristics
+            event.Put("host.os.type", "linux");
+            event.Put("host.os.name", "Ubuntu");
+            event.Put("host.os.version", "20.04.6 LTS");
+            event.Put("host.os.family", "debian");
+            event.Put("host.os.platform", "ubuntu");
+            event.Put("host.os.codename", "focal");
+            event.Put("host.architecture", "x86_64");
+            event.Put("host.containerized", false);
+            event.Put("host.hostname", "suricata-ids-01");
+            event.Put("host.ip", "10.1.1.21");
+            event.Put("host.mac", "00:0F:0D:84:45:E6");
+            event.Put("agent.name", "Suricata");
+            event.Put("agent.type", "suricata");
+            event.Put("agent.version", "6.0.10");
+            event.Put("agent.hostname", "suricata-ids-01");
+            event.Put("agent.id", "suricata-ids-001");
+          }
+          else if (vendor === "zeek") {
+            // Zeek NSM characteristics
+            event.Put("host.os.type", "linux");
+            event.Put("host.os.name", "Ubuntu");
+            event.Put("host.os.version", "20.04.6 LTS");
+            event.Put("host.os.family", "debian");
+            event.Put("host.os.platform", "ubuntu");
+            event.Put("host.os.codename", "focal");
+            event.Put("host.architecture", "x86_64");
+            event.Put("host.containerized", false);
+            event.Put("host.hostname", "zeek-nsm-01");
+            event.Put("host.ip", "10.1.1.22");
+            event.Put("host.mac", "00:10:0E:84:45:E6");
+            event.Put("agent.name", "Zeek");
+            event.Put("agent.type", "zeek");
+            event.Put("agent.version", "5.0.0");
+            event.Put("agent.hostname", "zeek-nsm-01");
+            event.Put("agent.id", "zeek-nsm-001");
+          }
+          else if (vendor === "pfsense") {
+            // pfSense firewall characteristics
+            event.Put("host.os.type", "freebsd");
+            event.Put("host.os.name", "FreeBSD");
+            event.Put("host.os.version", "12.3-RELEASE");
+            event.Put("host.os.family", "freebsd");
+            event.Put("host.os.platform", "freebsd");
+            event.Put("host.os.codename", "FreeBSD");
+            event.Put("host.architecture", "x86_64");
+            event.Put("host.containerized", false);
+            event.Put("host.hostname", "pfsense-fw-01");
+            event.Put("host.ip", "10.1.1.30");
+            event.Put("host.mac", "00:11:0F:84:45:E6");
+            event.Put("agent.name", "pfSense");
+            event.Put("agent.type", "pfsense");
+            event.Put("agent.version", "2.6.0");
+            event.Put("agent.hostname", "pfsense-fw-01");
+            event.Put("agent.id", "pfsense-fw-001");
+          }
+          else if (vendor === "ossec") {
+            // OSSEC HIDS characteristics
+            event.Put("host.os.type", "linux");
+            event.Put("host.os.name", "Ubuntu");
+            event.Put("host.os.version", "20.04.6 LTS");
+            event.Put("host.os.family", "debian");
+            event.Put("host.os.platform", "ubuntu");
+            event.Put("host.os.codename", "focal");
+            event.Put("host.architecture", "x86_64");
+            event.Put("host.containerized", false);
+            event.Put("host.hostname", "ossec-hids-01");
+            event.Put("host.ip", "10.1.1.40");
+            event.Put("host.mac", "00:12:10:84:45:E6");
+            event.Put("agent.name", "OSSEC");
+            event.Put("agent.type", "ossec");
+            event.Put("agent.version", "3.6.0");
+            event.Put("agent.hostname", "ossec-hids-01");
+            event.Put("agent.id", "ossec-hids-001");
+          }
+          
+          return event;
+        }
+
+  # Add timestamp if not present
+  - timestamp:
+      field: "@timestamp"
+      layouts:
+        - "2006-01-02T15:04:05.000Z"
+        - "2006-01-02T15:04:05Z"
+        - "Jan 02 15:04:05"
+        - "2006-01-02 15:04:05"
+
+  # Add message field if not present
+  - add_fields:
+      target: ""
+      fields:
+        message: "{{.message}}"
+
+  # Remove obvious generator tags
+  - drop_fields:
+      fields: ["ecs.version"]
+
+output.elasticsearch:
+  hosts: ["172.16.254.103:9200"]
+  index: "syslog-%{+yyyy.MM.dd}"
+
+logging.level: info
+logging.to_files: true
+logging.files:
+  path: /var/log/filebeat
+  name: filebeat
+  keepfiles: 7
+  permissions: 0644 

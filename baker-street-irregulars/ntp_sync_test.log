@@ -1,0 +1,214 @@
+2025-08-04 09:12:30,336 - INFO - Baker Street NTP Synchronization Test
+2025-08-04 09:12:30,337 - INFO - =====================================
+2025-08-04 09:12:30,337 - INFO - 
+==================================================
+2025-08-04 09:12:30,337 - INFO - Running: NTP Configuration
+2025-08-04 09:12:30,338 - INFO - ==================================================
+2025-08-04 09:12:30,338 - INFO - === Testing NTP Configuration ===
+2025-08-04 09:12:30,338 - INFO - Default primary server: pool.ntp.org
+2025-08-04 09:12:30,339 - INFO - Secondary servers: ['time.google.com', 'time.windows.com', 'time.apple.com']
+2025-08-04 09:12:30,340 - INFO - Sync interval: 300s
+2025-08-04 09:12:30,340 - INFO - Timeout: 5s
+2025-08-04 09:12:30,340 - INFO - Drift threshold: 1.0s
+2025-08-04 09:12:30,340 - INFO - Custom primary server: time.google.com
+2025-08-04 09:12:30,340 - INFO - Custom sync interval: 60s
+2025-08-04 09:12:30,341 - INFO - [SUCCESS] NTP Configuration completed
+2025-08-04 09:12:30,341 - INFO - 
+==================================================
+2025-08-04 09:12:30,341 - INFO - Running: Time Coordinator
+2025-08-04 09:12:30,341 - INFO - ==================================================
+2025-08-04 09:12:30,341 - INFO - === Testing Time Coordinator ===
+2025-08-04 09:12:30,341 - INFO - Initialized NTP Synchronizer with primary server: pool.ntp.org
+2025-08-04 09:12:30,341 - INFO - Initialized Time Coordinator
+2025-08-04 09:12:30,342 - INFO - Started NTP synchronization thread
+2025-08-04 09:12:30,342 - INFO - Started time synchronization
+2025-08-04 09:12:30,342 - INFO - Registered component: lestrade
+2025-08-04 09:12:30,343 - INFO - Registered component: baker_street_irregulars
+2025-08-04 09:12:30,343 - INFO - Registered component: elastic_stack
+2025-08-04 09:12:30,343 - INFO - Testing coordinated time across components:
+2025-08-04 09:12:30,385 - INFO - NTP sync successful with pool.ntp.org: offset=3963305561.210s, quality=poor
+2025-08-04 09:12:30,385 - INFO - Iteration 1:
+2025-08-04 09:12:30,385 - INFO -   lestrade: 2151-03-08T23:25:11.595498Z
+2025-08-04 09:12:30,386 - INFO -   baker_street_irregulars: 2151-03-08T23:25:11.595498Z
+2025-08-04 09:12:30,386 - INFO -   elastic_stack: 2151-03-08T23:25:11.595498Z
+2025-08-04 09:12:30,386 - INFO -   [SUCCESS] All timestamps synchronized
+2025-08-04 09:12:31,401 - INFO - Iteration 2:
+2025-08-04 09:12:31,402 - INFO -   lestrade: 2151-03-08T23:25:12.611497Z
+2025-08-04 09:12:31,402 - INFO -   baker_street_irregulars: 2151-03-08T23:25:12.611497Z
+2025-08-04 09:12:31,402 - INFO -   elastic_stack: 2151-03-08T23:25:12.611497Z
+2025-08-04 09:12:31,402 - INFO -   [SUCCESS] All timestamps synchronized
+2025-08-04 09:12:32,409 - INFO - Iteration 3:
+2025-08-04 09:12:32,409 - INFO -   lestrade: 2151-03-08T23:25:13.618998Z
+2025-08-04 09:12:32,409 - INFO -   baker_street_irregulars: 2151-03-08T23:25:13.618998Z
+2025-08-04 09:12:32,410 - INFO -   elastic_stack: 2151-03-08T23:25:13.618998Z
+2025-08-04 09:12:32,410 - INFO -   [SUCCESS] All timestamps synchronized
+2025-08-04 09:12:33,416 - WARNING - NTP offset too large: 3963305561.210s
+2025-08-04 09:12:33,416 - INFO - Coordination status:
+2025-08-04 09:12:33,417 - INFO -   Overall healthy: False
+2025-08-04 09:12:33,417 - INFO -   Component count: 3
+2025-08-04 09:12:33,417 - INFO -   NTP synchronized: True
+2025-08-04 09:12:33,417 - INFO -   Sync quality: poor
+2025-08-04 09:12:38,423 - INFO - Stopped NTP synchronization thread
+2025-08-04 09:12:38,423 - INFO - Stopped time synchronization
+2025-08-04 09:12:38,424 - INFO - [SUCCESS] Time Coordinator completed
+2025-08-04 09:12:38,424 - INFO - 
+==================================================
+2025-08-04 09:12:38,424 - INFO - Running: NTP Sync Accuracy
+2025-08-04 09:12:38,424 - INFO - ==================================================
+2025-08-04 09:12:38,425 - INFO - === Testing NTP Sync Accuracy ===
+2025-08-04 09:12:38,425 - INFO - Initialized NTP Synchronizer with primary server: pool.ntp.org
+2025-08-04 09:12:38,425 - INFO - Initialized Time Coordinator
+2025-08-04 09:12:38,425 - INFO - Started NTP synchronization thread
+2025-08-04 09:12:38,426 - INFO - Started time synchronization
+2025-08-04 09:12:38,426 - INFO - Waiting for initial NTP synchronization...
+2025-08-04 09:12:38,457 - INFO - NTP sync successful with pool.ntp.org: offset=3963305569.282s, quality=poor
+2025-08-04 09:12:43,429 - INFO - Testing accuracy over 30 seconds:
+2025-08-04 09:12:43,429 - INFO - Sample 1:
+2025-08-04 09:12:43,430 - INFO -   Local time: 2025-08-04 09:12:43.429847
+2025-08-04 09:12:43,430 - INFO -   Sync time: 2151-03-08 23:25:32.711352
+2025-08-04 09:12:43,430 - INFO -   Difference: 3963305569.282s
+2025-08-04 09:12:46,436 - INFO - Sample 2:
+2025-08-04 09:12:46,437 - INFO -   Local time: 2025-08-04 09:12:46.436848
+2025-08-04 09:12:46,437 - INFO -   Sync time: 2151-03-08 23:25:35.718353
+2025-08-04 09:12:46,437 - INFO -   Difference: 3963305569.282s
+2025-08-04 09:12:48,500 - INFO - NTP sync successful with pool.ntp.org: offset=3963305579.325s, quality=poor
+2025-08-04 09:12:49,443 - INFO - Sample 3:
+2025-08-04 09:12:49,444 - INFO -   Local time: 2025-08-04 09:12:49.443849
+2025-08-04 09:12:49,444 - INFO -   Sync time: 2151-03-08 23:25:48.768701
+2025-08-04 09:12:49,444 - INFO -   Difference: 3963305579.325s
+2025-08-04 09:12:52,450 - INFO - Sample 4:
+2025-08-04 09:12:52,451 - INFO -   Local time: 2025-08-04 09:12:52.450847
+2025-08-04 09:12:52,451 - INFO -   Sync time: 2151-03-08 23:25:51.775699
+2025-08-04 09:12:52,451 - INFO -   Difference: 3963305579.325s
+2025-08-04 09:12:55,457 - INFO - Sample 5:
+2025-08-04 09:12:55,458 - INFO -   Local time: 2025-08-04 09:12:55.457847
+2025-08-04 09:12:55,458 - INFO -   Sync time: 2151-03-08 23:25:54.782699
+2025-08-04 09:12:55,458 - INFO -   Difference: 3963305579.325s
+2025-08-04 09:12:58,464 - INFO - Sample 6:
+2025-08-04 09:12:58,465 - INFO -   Local time: 2025-08-04 09:12:58.464848
+2025-08-04 09:12:58,465 - INFO -   Sync time: 2151-03-08 23:25:57.789700
+2025-08-04 09:12:58,465 - INFO -   Difference: 3963305579.325s
+2025-08-04 09:12:58,542 - INFO - NTP sync successful with pool.ntp.org: offset=3963305589.367s, quality=poor
+2025-08-04 09:13:01,471 - INFO - Sample 7:
+2025-08-04 09:13:01,472 - INFO -   Local time: 2025-08-04 09:13:01.471848
+2025-08-04 09:13:01,473 - INFO -   Sync time: 2151-03-08 23:26:10.838607
+2025-08-04 09:13:01,474 - INFO -   Difference: 3963305589.367s
+2025-08-04 09:13:04,478 - INFO - Sample 8:
+2025-08-04 09:13:04,479 - INFO -   Local time: 2025-08-04 09:13:04.478848
+2025-08-04 09:13:04,479 - INFO -   Sync time: 2151-03-08 23:26:13.845607
+2025-08-04 09:13:04,479 - INFO -   Difference: 3963305589.367s
+2025-08-04 09:13:07,485 - INFO - Sample 9:
+2025-08-04 09:13:07,486 - INFO -   Local time: 2025-08-04 09:13:07.485847
+2025-08-04 09:13:07,486 - INFO -   Sync time: 2151-03-08 23:26:16.852606
+2025-08-04 09:13:07,486 - INFO -   Difference: 3963305589.367s
+2025-08-04 09:13:08,589 - INFO - NTP sync successful with pool.ntp.org: offset=3963305599.414s, quality=poor
+2025-08-04 09:13:10,493 - INFO - Sample 10:
+2025-08-04 09:13:10,493 - INFO -   Local time: 2025-08-04 09:13:10.492848
+2025-08-04 09:13:10,493 - INFO -   Sync time: 2151-03-08 23:26:29.906437
+2025-08-04 09:13:10,494 - INFO -   Difference: 3963305599.414s
+2025-08-04 09:13:13,499 - INFO - Accuracy statistics:
+2025-08-04 09:13:13,500 - INFO -   Average difference: 3963305582.338s
+2025-08-04 09:13:13,500 - INFO -   Maximum difference: 3963305599.414s
+2025-08-04 09:13:13,500 - INFO -   Minimum difference: 3963305569.282s
+2025-08-04 09:13:13,500 - WARNING -   [WARNING] Poor accuracy (> 5s average)
+2025-08-04 09:13:18,506 - INFO - Stopped NTP synchronization thread
+2025-08-04 09:13:18,506 - INFO - Stopped time synchronization
+2025-08-04 09:13:18,507 - INFO - [SUCCESS] NTP Sync Accuracy completed
+2025-08-04 09:13:18,507 - INFO - 
+==================================================
+2025-08-04 09:13:18,507 - INFO - Running: Multi-Component Sync
+2025-08-04 09:13:18,507 - INFO - ==================================================
+2025-08-04 09:13:18,508 - INFO - === Testing Multi-Component Synchronization ===
+2025-08-04 09:13:18,508 - INFO - Initialized NTP Synchronizer with primary server: pool.ntp.org
+2025-08-04 09:13:18,508 - INFO - Initialized Time Coordinator
+2025-08-04 09:13:18,509 - INFO - Started NTP synchronization thread
+2025-08-04 09:13:18,509 - INFO - Started time synchronization
+2025-08-04 09:13:18,510 - INFO - Registered component: lestrade_web_traffic
+2025-08-04 09:13:18,510 - INFO - Registered component: baker_street_syslog
+2025-08-04 09:13:18,510 - INFO - Registered component: elastic_logstash
+2025-08-04 09:13:18,511 - INFO - Registered component: kibana_dashboard
+2025-08-04 09:13:18,511 - INFO - Registered component: filebeat_collector
+2025-08-04 09:13:18,511 - INFO - Simulating coordinated event generation:
+2025-08-04 09:13:18,511 - INFO - Event 1:
+2025-08-04 09:13:18,634 - INFO - NTP sync successful with pool.ntp.org: offset=3963305609.416s, quality=poor
+2025-08-04 09:13:18,635 - INFO -   lestrade_web_traffic: 2151-03-08T23:26:48.051763Z
+2025-08-04 09:13:18,635 - INFO -   baker_street_syslog: 2151-03-08T23:26:48.051763Z
+2025-08-04 09:13:18,635 - INFO -   elastic_logstash: 2151-03-08T23:26:48.051763Z
+2025-08-04 09:13:18,636 - INFO -   kibana_dashboard: 2151-03-08T23:26:48.051763Z
+2025-08-04 09:13:18,636 - INFO -   filebeat_collector: 2151-03-08T23:26:48.051763Z
+2025-08-04 09:13:18,636 - INFO -   [SUCCESS] All events synchronized
+2025-08-04 09:13:20,645 - INFO - Event 2:
+2025-08-04 09:13:20,645 - INFO -   lestrade_web_traffic: 2151-03-08T23:26:50.062264Z
+2025-08-04 09:13:20,646 - INFO -   baker_street_syslog: 2151-03-08T23:26:50.062264Z
+2025-08-04 09:13:20,646 - INFO -   elastic_logstash: 2151-03-08T23:26:50.062264Z
+2025-08-04 09:13:20,646 - INFO -   kibana_dashboard: 2151-03-08T23:26:50.062264Z
+2025-08-04 09:13:20,647 - INFO -   filebeat_collector: 2151-03-08T23:26:50.062264Z
+2025-08-04 09:13:20,647 - INFO -   [SUCCESS] All events synchronized
+2025-08-04 09:13:22,660 - INFO - Event 3:
+2025-08-04 09:13:22,660 - INFO -   lestrade_web_traffic: 2151-03-08T23:26:52.076771Z
+2025-08-04 09:13:22,660 - INFO -   baker_street_syslog: 2151-03-08T23:26:52.076771Z
+2025-08-04 09:13:22,660 - INFO -   elastic_logstash: 2151-03-08T23:26:52.076771Z
+2025-08-04 09:13:22,661 - INFO -   kibana_dashboard: 2151-03-08T23:26:52.076771Z
+2025-08-04 09:13:22,661 - INFO -   filebeat_collector: 2151-03-08T23:26:52.076771Z
+2025-08-04 09:13:22,661 - INFO -   [SUCCESS] All events synchronized
+2025-08-04 09:13:24,675 - INFO - Event 4:
+2025-08-04 09:13:24,676 - INFO -   lestrade_web_traffic: 2151-03-08T23:26:54.092764Z
+2025-08-04 09:13:24,676 - INFO -   baker_street_syslog: 2151-03-08T23:26:54.092764Z
+2025-08-04 09:13:24,676 - INFO -   elastic_logstash: 2151-03-08T23:26:54.092764Z
+2025-08-04 09:13:24,676 - INFO -   kibana_dashboard: 2151-03-08T23:26:54.092764Z
+2025-08-04 09:13:24,677 - INFO -   filebeat_collector: 2151-03-08T23:26:54.092764Z
+2025-08-04 09:13:24,677 - INFO -   [SUCCESS] All events synchronized
+2025-08-04 09:13:26,690 - INFO - Event 5:
+2025-08-04 09:13:26,691 - INFO -   lestrade_web_traffic: 2151-03-08T23:26:56.107764Z
+2025-08-04 09:13:26,691 - INFO -   baker_street_syslog: 2151-03-08T23:26:56.107764Z
+2025-08-04 09:13:26,691 - INFO -   elastic_logstash: 2151-03-08T23:26:56.107764Z
+2025-08-04 09:13:26,691 - INFO -   kibana_dashboard: 2151-03-08T23:26:56.107764Z
+2025-08-04 09:13:26,691 - INFO -   filebeat_collector: 2151-03-08T23:26:56.107764Z
+2025-08-04 09:13:26,691 - INFO -   [SUCCESS] All events synchronized
+2025-08-04 09:13:28,705 - WARNING - NTP offset too large: 3963305609.416s
+2025-08-04 09:13:28,705 - INFO - Final coordination status:
+2025-08-04 09:13:28,705 - INFO -   Components registered: 5
+2025-08-04 09:13:28,706 - INFO -   NTP healthy: False
+2025-08-04 09:13:28,706 - INFO -   Sync quality: poor
+2025-08-04 09:13:33,711 - INFO - Stopped NTP synchronization thread
+2025-08-04 09:13:33,712 - INFO - Stopped time synchronization
+2025-08-04 09:13:33,713 - INFO - [SUCCESS] Multi-Component Sync completed
+2025-08-04 09:13:33,713 - INFO - 
+==================================================
+2025-08-04 09:13:33,713 - INFO - Running: Error Handling
+2025-08-04 09:13:33,714 - INFO - ==================================================
+2025-08-04 09:13:33,714 - INFO - === Testing Error Handling ===
+2025-08-04 09:13:33,714 - INFO - Initialized NTP Synchronizer with primary server: invalid.ntp.server
+2025-08-04 09:13:33,715 - INFO - Initialized Time Coordinator
+2025-08-04 09:13:33,716 - INFO - Started NTP synchronization thread
+2025-08-04 09:13:33,716 - INFO - Started time synchronization
+2025-08-04 09:13:33,716 - INFO - Testing with invalid NTP servers:
+2025-08-04 09:13:33,751 - WARNING - NTP sync failed with invalid.ntp.server: [Errno 11001] getaddrinfo failed
+2025-08-04 09:13:33,791 - WARNING - NTP sync failed with also.invalid: [Errno 11001] getaddrinfo failed
+2025-08-04 09:13:33,792 - ERROR - All NTP servers failed
+2025-08-04 09:13:33,792 - WARNING - NTP not synchronized, using local time
+2025-08-04 09:13:33,792 - INFO -   Iteration 1: Got time 2025-08-04 09:13:33.792848
+2025-08-04 09:13:35,804 - WARNING - NTP not synchronized, using local time
+2025-08-04 09:13:35,804 - INFO -   Iteration 2: Got time 2025-08-04 09:13:35.804348
+2025-08-04 09:13:37,819 - WARNING - NTP not synchronized, using local time
+2025-08-04 09:13:37,819 - INFO -   Iteration 3: Got time 2025-08-04 09:13:37.819849
+2025-08-04 09:13:38,797 - WARNING - NTP sync failed with invalid.ntp.server: [Errno 11001] getaddrinfo failed
+2025-08-04 09:13:38,800 - WARNING - NTP sync failed with also.invalid: [Errno 11001] getaddrinfo failed
+2025-08-04 09:13:38,800 - ERROR - All NTP servers failed
+2025-08-04 09:13:39,834 - WARNING - NTP not synchronized, using local time
+2025-08-04 09:13:39,834 - INFO - Status with invalid servers: False
+2025-08-04 09:13:43,802 - INFO - Stopped NTP synchronization thread
+2025-08-04 09:13:43,802 - INFO - Stopped time synchronization
+2025-08-04 09:13:43,803 - INFO - [SUCCESS] Error Handling completed
+2025-08-04 09:13:43,803 - INFO - 
+==================================================
+2025-08-04 09:13:43,803 - INFO - Test Summary
+2025-08-04 09:13:43,803 - INFO - ==================================================
+2025-08-04 09:13:43,804 - INFO -   NTP Configuration: PASSED
+2025-08-04 09:13:43,804 - INFO -   Time Coordinator: PASSED
+2025-08-04 09:13:43,805 - INFO -   NTP Sync Accuracy: PASSED
+2025-08-04 09:13:43,805 - INFO -   Multi-Component Sync: PASSED
+2025-08-04 09:13:43,806 - INFO -   Error Handling: PASSED
+2025-08-04 09:13:43,806 - INFO - 
+Overall: 5/5 tests passed
+2025-08-04 09:13:43,807 - INFO - [SUCCESS] All NTP synchronization tests passed

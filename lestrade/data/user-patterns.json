@@ -1,0 +1,313 @@
+{
+  "user_profiles": {
+    "business_professional": {
+      "name": "Business Professional",
+      "description": "Corporate employee with typical business browsing patterns",
+      "primary_categories": ["business", "news", "finance"],
+      "secondary_categories": ["technology", "shopping", "travel"],
+      "occasional_categories": ["entertainment", "sports", "health"],
+      "browsing_patterns": {
+        "morning": ["business", "news", "finance"],
+        "afternoon": ["business", "technology", "shopping"],
+        "evening": ["entertainment", "news", "sports"],
+        "weekend": ["entertainment", "shopping", "travel"]
+      },
+      "session_duration": {"min": 15, "max": 45},
+      "sites_per_session": {"min": 3, "max": 8}
+    },
+    "tech_enthusiast": {
+      "name": "Technology Enthusiast",
+      "description": "Tech-savvy user with focus on technology and gaming",
+      "primary_categories": ["technology", "gaming", "social_media"],
+      "secondary_categories": ["entertainment", "news", "shopping"],
+      "occasional_categories": ["education", "finance", "health"],
+      "browsing_patterns": {
+        "morning": ["technology", "news", "social_media"],
+        "afternoon": ["technology", "gaming", "shopping"],
+        "evening": ["gaming", "entertainment", "social_media"],
+        "weekend": ["gaming", "technology", "entertainment"]
+      },
+      "session_duration": {"min": 20, "max": 60},
+      "sites_per_session": {"min": 4, "max": 12}
+    },
+    "student": {
+      "name": "Student",
+      "description": "Academic user with focus on education and social media",
+      "primary_categories": ["education", "social_media", "entertainment"],
+      "secondary_categories": ["news", "shopping", "technology"],
+      "occasional_categories": ["sports", "health", "travel"],
+      "browsing_patterns": {
+        "morning": ["education", "news", "social_media"],
+        "afternoon": ["education", "technology", "shopping"],
+        "evening": ["entertainment", "social_media", "gaming"],
+        "weekend": ["entertainment", "social_media", "shopping"]
+      },
+      "session_duration": {"min": 10, "max": 30},
+      "sites_per_session": {"min": 2, "max": 6}
+    },
+    "retail_shopper": {
+      "name": "Retail Shopper",
+      "description": "User focused on shopping and consumer activities",
+      "primary_categories": ["shopping", "entertainment", "social_media"],
+      "secondary_categories": ["news", "food", "travel"],
+      "occasional_categories": ["health", "education", "finance"],
+      "browsing_patterns": {
+        "morning": ["shopping", "news", "social_media"],
+        "afternoon": ["shopping", "food", "entertainment"],
+        "evening": ["entertainment", "social_media", "shopping"],
+        "weekend": ["shopping", "entertainment", "travel"]
+      },
+      "session_duration": {"min": 15, "max": 40},
+      "sites_per_session": {"min": 3, "max": 10}
+    },
+    "news_reader": {
+      "name": "News Reader",
+      "description": "User focused on news and information consumption",
+      "primary_categories": ["news", "finance", "technology"],
+      "secondary_categories": ["business", "health", "sports"],
+      "occasional_categories": ["entertainment", "shopping", "travel"],
+      "browsing_patterns": {
+        "morning": ["news", "finance", "business"],
+        "afternoon": ["news", "technology", "health"],
+        "evening": ["news", "sports", "entertainment"],
+        "weekend": ["news", "entertainment", "travel"]
+      },
+      "session_duration": {"min": 20, "max": 50},
+      "sites_per_session": {"min": 4, "max": 15}
+    }
+  },
+  "categories": {
+    "business": {
+      "name": "Business",
+      "description": "Business and productivity applications",
+      "weight": 0.8,
+      "tags": ["work", "productivity", "corporate"],
+      "sites": [
+        {"url": "https://mail.google.com", "weight": 0.9, "tags": ["email", "communication"]},
+        {"url": "https://www.lucidchart.com", "weight": 0.7, "tags": ["diagram", "collaboration"]},
+        {"url": "https://asana.com", "weight": 0.8, "tags": ["project-management", "task"]},
+        {"url": "https://www.slack.com", "weight": 0.9, "tags": ["communication", "team"]},
+        {"url": "https://www.trello.com", "weight": 0.7, "tags": ["project-management", "kanban"]},
+        {"url": "https://www.zoom.us", "weight": 0.8, "tags": ["video-conference", "meeting"]},
+        {"url": "https://www.dropbox.com", "weight": 0.6, "tags": ["file-sharing", "storage"]},
+        {"url": "https://www.microsoft.com/en-us/microsoft-365", "weight": 0.9, "tags": ["office", "productivity"]},
+        {"url": "https://www.salesforce.com", "weight": 0.7, "tags": ["crm", "sales"]},
+        {"url": "https://www.office.com", "weight": 0.8, "tags": ["office", "productivity"]},
+        {"url": "https://www.notion.so", "weight": 0.6, "tags": ["note-taking", "collaboration"]},
+        {"url": "https://www.atlassian.com", "weight": 0.7, "tags": ["development", "project-management"]},
+        {"url": "https://www.figma.com", "weight": 0.6, "tags": ["design", "collaboration"]},
+        {"url": "https://www.canva.com", "weight": 0.5, "tags": ["design", "graphics"]},
+        {"url": "https://www.hubspot.com", "weight": 0.6, "tags": ["marketing", "crm"]},
+        {"url": "https://www.zendesk.com", "weight": 0.5, "tags": ["support", "customer-service"]},
+        {"url": "https://www.intercom.com", "weight": 0.5, "tags": ["support", "chat"]},
+        {"url": "https://www.stripe.com", "weight": 0.4, "tags": ["payment", "finance"]},
+        {"url": "https://www.airtable.com", "weight": 0.6, "tags": ["database", "collaboration"]},
+        {"url": "https://www.clickup.com", "weight": 0.7, "tags": ["project-management", "productivity"]}
+      ]
+    },
+    "entertainment": {
+      "name": "Entertainment",
+      "description": "Entertainment and media streaming",
+      "weight": 0.9,
+      "tags": ["media", "streaming", "leisure"],
+      "sites": [
+        {"url": "https://www.spotify.com", "weight": 0.8, "tags": ["music", "streaming"]},
+        {"url": "https://www.youtube.com", "weight": 0.9, "tags": ["video", "streaming"]},
+        {"url": "https://www.netflix.com", "weight": 0.8, "tags": ["video", "streaming"]},
+        {"url": "https://www.hulu.com", "weight": 0.6, "tags": ["video", "streaming"]},
+        {"url": "https://www.disneyplus.com", "weight": 0.7, "tags": ["video", "streaming"]},
+        {"url": "https://www.twitch.tv", "weight": 0.5, "tags": ["gaming", "streaming"]},
+        {"url": "https://www.amazon.com/Prime-Video", "weight": 0.6, "tags": ["video", "streaming"]},
+        {"url": "https://www.pandora.com", "weight": 0.4, "tags": ["music", "streaming"]},
+        {"url": "https://www.apple.com/apple-tv-plus/", "weight": 0.5, "tags": ["video", "streaming"]},
+        {"url": "https://www.hbo.com", "weight": 0.6, "tags": ["video", "streaming"]},
+        {"url": "https://www.tiktok.com", "weight": 0.7, "tags": ["social", "video"]},
+        {"url": "https://www.instagram.com", "weight": 0.8, "tags": ["social", "photo"]},
+        {"url": "https://www.facebook.com", "weight": 0.7, "tags": ["social", "communication"]},
+        {"url": "https://www.twitter.com", "weight": 0.6, "tags": ["social", "news"]},
+        {"url": "https://www.reddit.com", "weight": 0.6, "tags": ["social", "community"]},
+        {"url": "https://www.discord.com", "weight": 0.5, "tags": ["social", "gaming"]},
+        {"url": "https://www.soundcloud.com", "weight": 0.4, "tags": ["music", "streaming"]},
+        {"url": "https://www.apple.com/music/", "weight": 0.5, "tags": ["music", "streaming"]},
+        {"url": "https://www.audible.com", "weight": 0.3, "tags": ["audio", "books"]},
+        {"url": "https://www.crunchyroll.com", "weight": 0.4, "tags": ["anime", "streaming"]}
+      ]
+    },
+    "sports": {
+      "name": "Sports",
+      "description": "Sports news and streaming",
+      "weight": 0.6,
+      "tags": ["sports", "news", "entertainment"],
+      "sites": [
+        {"url": "https://www.nba.com", "weight": 0.7, "tags": ["basketball", "sports"]},
+        {"url": "https://www.mmafighting.com", "weight": 0.4, "tags": ["mma", "fighting"]},
+        {"url": "https://www.espn.com/soccer/", "weight": 0.6, "tags": ["soccer", "sports"]},
+        {"url": "https://www.nfl.com", "weight": 0.7, "tags": ["football", "sports"]},
+        {"url": "https://www.mlb.com", "weight": 0.6, "tags": ["baseball", "sports"]},
+        {"url": "https://www.espncricinfo.com", "weight": 0.3, "tags": ["cricket", "sports"]},
+        {"url": "https://www.formula1.com", "weight": 0.4, "tags": ["racing", "sports"]},
+        {"url": "https://www.nhl.com", "weight": 0.5, "tags": ["hockey", "sports"]},
+        {"url": "https://www.cbssports.com", "weight": 0.6, "tags": ["sports", "news"]},
+        {"url": "https://www.foxsports.com", "weight": 0.5, "tags": ["sports", "news"]},
+        {"url": "https://www.bleacherreport.com", "weight": 0.5, "tags": ["sports", "news"]},
+        {"url": "https://www.si.com", "weight": 0.6, "tags": ["sports", "magazine"]},
+        {"url": "https://www.tennis.com", "weight": 0.4, "tags": ["tennis", "sports"]},
+        {"url": "https://www.golf.com", "weight": 0.3, "tags": ["golf", "sports"]},
+        {"url": "https://www.ufc.com", "weight": 0.4, "tags": ["mma", "fighting"]},
+        {"url": "https://www.wwe.com", "weight": 0.3, "tags": ["wrestling", "entertainment"]},
+        {"url": "https://www.nascar.com", "weight": 0.3, "tags": ["racing", "sports"]},
+        {"url": "https://www.motorsport.com", "weight": 0.3, "tags": ["racing", "sports"]},
+        {"url": "https://www.skysports.com", "weight": 0.4, "tags": ["sports", "news"]},
+        {"url": "https://www.goal.com", "weight": 0.4, "tags": ["soccer", "sports"]}
+      ]
+    },
+    "news": {
+      "name": "News",
+      "description": "News and information websites",
+      "weight": 0.7,
+      "tags": ["news", "information", "current-events"],
+      "sites": [
+        {"url": "https://www.bbc.com/news", "weight": 0.8, "tags": ["international", "news"]},
+        {"url": "https://www.cnn.com", "weight": 0.8, "tags": ["international", "news"]},
+        {"url": "https://www.reuters.com", "weight": 0.7, "tags": ["business", "news"]},
+        {"url": "https://www.nytimes.com", "weight": 0.8, "tags": ["national", "news"]},
+        {"url": "https://www.theguardian.com", "weight": 0.7, "tags": ["international", "news"]},
+        {"url": "https://www.washingtonpost.com", "weight": 0.7, "tags": ["national", "news"]},
+        {"url": "https://www.aljazeera.com", "weight": 0.5, "tags": ["international", "news"]},
+        {"url": "https://www.bloomberg.com", "weight": 0.7, "tags": ["business", "finance"]},
+        {"url": "https://www.nbcnews.com", "weight": 0.7, "tags": ["national", "news"]},
+        {"url": "https://www.foxnews.com", "weight": 0.6, "tags": ["national", "news"]},
+        {"url": "https://www.abcnews.go.com", "weight": 0.6, "tags": ["national", "news"]},
+        {"url": "https://www.cbsnews.com", "weight": 0.6, "tags": ["national", "news"]},
+        {"url": "https://www.npr.org", "weight": 0.6, "tags": ["national", "news"]},
+        {"url": "https://www.politico.com", "weight": 0.5, "tags": ["politics", "news"]},
+        {"url": "https://www.theatlantic.com", "weight": 0.6, "tags": ["magazine", "news"]},
+        {"url": "https://www.newyorker.com", "weight": 0.5, "tags": ["magazine", "culture"]},
+        {"url": "https://www.economist.com", "weight": 0.6, "tags": ["business", "magazine"]},
+        {"url": "https://www.wsj.com", "weight": 0.7, "tags": ["business", "finance"]},
+        {"url": "https://www.ft.com", "weight": 0.6, "tags": ["business", "international"]},
+        {"url": "https://www.techcrunch.com", "weight": 0.5, "tags": ["technology", "news"]}
+      ]
+    },
+    "finance": {
+      "name": "Finance",
+      "description": "Financial services and trading",
+      "weight": 0.5,
+      "tags": ["finance", "investment", "trading"],
+      "sites": [
+        {"url": "https://www.marketwatch.com", "weight": 0.7, "tags": ["markets", "finance"]},
+        {"url": "https://www.forex.com", "weight": 0.4, "tags": ["forex", "trading"]},
+        {"url": "https://www.investopedia.com", "weight": 0.6, "tags": ["education", "finance"]},
+        {"url": "https://www.bloomberg.com/markets", "weight": 0.7, "tags": ["markets", "finance"]},
+        {"url": "https://www.cnbc.com/finance", "weight": 0.6, "tags": ["finance", "news"]},
+        {"url": "https://www.ft.com/markets", "weight": 0.6, "tags": ["markets", "finance"]},
+        {"url": "https://www.wsj.com/market-data", "weight": 0.7, "tags": ["markets", "data"]},
+        {"url": "https://www.tradingview.com", "weight": 0.5, "tags": ["trading", "charts"]},
+        {"url": "https://www.fidelity.com", "weight": 0.6, "tags": ["investment", "brokerage"]},
+        {"url": "https://www.robinhood.com", "weight": 0.5, "tags": ["trading", "brokerage"]},
+        {"url": "https://www.etrade.com", "weight": 0.5, "tags": ["trading", "brokerage"]},
+        {"url": "https://www.schwab.com", "weight": 0.5, "tags": ["investment", "brokerage"]},
+        {"url": "https://www.vanguard.com", "weight": 0.5, "tags": ["investment", "funds"]},
+        {"url": "https://www.yahoo.com/finance", "weight": 0.6, "tags": ["finance", "news"]},
+        {"url": "https://www.seekingalpha.com", "weight": 0.4, "tags": ["investment", "analysis"]},
+        {"url": "https://www.morningstar.com", "weight": 0.4, "tags": ["investment", "research"]},
+        {"url": "https://www.barrons.com", "weight": 0.5, "tags": ["finance", "magazine"]},
+        {"url": "https://www.financialtimes.com", "weight": 0.5, "tags": ["finance", "news"]},
+        {"url": "https://www.zerohedge.com", "weight": 0.3, "tags": ["finance", "blog"]},
+        {"url": "https://www.coinbase.com", "weight": 0.4, "tags": ["cryptocurrency", "trading"]}
+      ]
+    },
+    "shopping": {
+      "name": "Shopping",
+      "description": "E-commerce and retail",
+      "weight": 0.8,
+      "tags": ["shopping", "retail", "e-commerce"],
+      "sites": [
+        {"url": "https://www.amazon.com", "weight": 0.9, "tags": ["e-commerce", "retail"]},
+        {"url": "https://www.ebay.com", "weight": 0.7, "tags": ["auction", "e-commerce"]},
+        {"url": "https://www.walmart.com", "weight": 0.7, "tags": ["retail", "e-commerce"]},
+        {"url": "https://www.target.com", "weight": 0.6, "tags": ["retail", "e-commerce"]},
+        {"url": "https://www.bestbuy.com", "weight": 0.6, "tags": ["electronics", "retail"]},
+        {"url": "https://www.apple.com", "weight": 0.7, "tags": ["electronics", "retail"]},
+        {"url": "https://www.microsoft.com", "weight": 0.6, "tags": ["software", "electronics"]},
+        {"url": "https://www.newegg.com", "weight": 0.5, "tags": ["electronics", "e-commerce"]},
+        {"url": "https://www.etsy.com", "weight": 0.6, "tags": ["handmade", "e-commerce"]},
+        {"url": "https://www.wayfair.com", "weight": 0.5, "tags": ["furniture", "e-commerce"]},
+        {"url": "https://www.homedepot.com", "weight": 0.5, "tags": ["home-improvement", "retail"]},
+        {"url": "https://www.lowes.com", "weight": 0.5, "tags": ["home-improvement", "retail"]},
+        {"url": "https://www.macys.com", "weight": 0.5, "tags": ["fashion", "retail"]},
+        {"url": "https://www.nordstrom.com", "weight": 0.4, "tags": ["fashion", "luxury"]},
+        {"url": "https://www.zara.com", "weight": 0.5, "tags": ["fashion", "retail"]},
+        {"url": "https://www.hm.com", "weight": 0.5, "tags": ["fashion", "retail"]},
+        {"url": "https://www.nike.com", "weight": 0.6, "tags": ["sports", "fashion"]},
+        {"url": "https://www.adidas.com", "weight": 0.6, "tags": ["sports", "fashion"]},
+        {"url": "https://www.underarmour.com", "weight": 0.4, "tags": ["sports", "fashion"]},
+        {"url": "https://www.ulta.com", "weight": 0.4, "tags": ["beauty", "retail"]}
+      ]
+    },
+    "technology": {
+      "name": "Technology",
+      "description": "Technology news and services",
+      "weight": 0.6,
+      "tags": ["technology", "tech-news", "development"],
+      "sites": [
+        {"url": "https://www.techcrunch.com", "weight": 0.7, "tags": ["tech-news", "startups"]},
+        {"url": "https://www.theverge.com", "weight": 0.7, "tags": ["tech-news", "reviews"]},
+        {"url": "https://www.engadget.com", "weight": 0.6, "tags": ["tech-news", "gadgets"]},
+        {"url": "https://www.ars-technica.com", "weight": 0.6, "tags": ["tech-news", "science"]},
+        {"url": "https://www.wired.com", "weight": 0.7, "tags": ["tech-news", "culture"]},
+        {"url": "https://www.gizmodo.com", "weight": 0.5, "tags": ["tech-news", "gadgets"]},
+        {"url": "https://www.mashable.com", "weight": 0.5, "tags": ["tech-news", "social"]},
+        {"url": "https://www.recode.net", "weight": 0.5, "tags": ["tech-news", "business"]},
+        {"url": "https://www.vox.com/technology", "weight": 0.5, "tags": ["tech-news", "explainers"]},
+        {"url": "https://www.cnet.com", "weight": 0.6, "tags": ["tech-news", "reviews"]},
+        {"url": "https://www.pcmag.com", "weight": 0.5, "tags": ["tech-news", "reviews"]},
+        {"url": "https://www.tomshardware.com", "weight": 0.5, "tags": ["hardware", "reviews"]},
+        {"url": "https://www.anandtech.com", "weight": 0.4, "tags": ["hardware", "reviews"]},
+        {"url": "https://www.extremetech.com", "weight": 0.4, "tags": ["hardware", "tech-news"]},
+        {"url": "https://www.techradar.com", "weight": 0.5, "tags": ["tech-news", "reviews"]},
+        {"url": "https://www.digitaltrends.com", "weight": 0.5, "tags": ["tech-news", "reviews"]},
+        {"url": "https://www.slashdot.org", "weight": 0.4, "tags": ["tech-news", "community"]},
+        {"url": "https://www.hackernews.com", "weight": 0.4, "tags": ["tech-news", "community"]},
+        {"url": "https://www.stackoverflow.com", "weight": 0.6, "tags": ["programming", "community"]},
+        {"url": "https://www.github.com", "weight": 0.6, "tags": ["programming", "development"]}
+      ]
+    },
+    "social_media": {
+      "name": "Social Media",
+      "description": "Social networking platforms",
+      "weight": 0.9,
+      "tags": ["social", "networking", "communication"],
+      "sites": [
+        {"url": "https://www.facebook.com", "weight": 0.8, "tags": ["social", "networking"]},
+        {"url": "https://www.instagram.com", "weight": 0.8, "tags": ["social", "photo"]},
+        {"url": "https://www.twitter.com", "weight": 0.7, "tags": ["social", "microblogging"]},
+        {"url": "https://www.linkedin.com", "weight": 0.7, "tags": ["professional", "networking"]},
+        {"url": "https://www.snapchat.com", "weight": 0.6, "tags": ["social", "messaging"]},
+        {"url": "https://www.tiktok.com", "weight": 0.7, "tags": ["social", "video"]},
+        {"url": "https://www.pinterest.com", "weight": 0.6, "tags": ["social", "inspiration"]},
+        {"url": "https://www.reddit.com", "weight": 0.6, "tags": ["social", "community"]},
+        {"url": "https://www.discord.com", "weight": 0.5, "tags": ["social", "gaming"]},
+        {"url": "https://www.telegram.org", "weight": 0.4, "tags": ["messaging", "privacy"]},
+        {"url": "https://www.whatsapp.com", "weight": 0.7, "tags": ["messaging", "communication"]},
+        {"url": "https://www.signal.org", "weight": 0.3, "tags": ["messaging", "privacy"]},
+        {"url": "https://www.mastodon.social", "weight": 0.3, "tags": ["social", "federated"]},
+        {"url": "https://www.tumblr.com", "weight": 0.4, "tags": ["social", "blogging"]},
+        {"url": "https://www.flickr.com", "weight": 0.4, "tags": ["photo", "sharing"]},
+        {"url": "https://www.deviantart.com", "weight": 0.3, "tags": ["art", "community"]},
+        {"url": "https://www.behance.net", "weight": 0.4, "tags": ["design", "portfolio"]},
+        {"url": "https://www.dribbble.com", "weight": 0.4, "tags": ["design", "portfolio"]},
+        {"url": "https://www.medium.com", "weight": 0.5, "tags": ["blogging", "publishing"]},
+        {"url": "https://www.substack.com", "weight": 0.4, "tags": ["newsletter", "publishing"]}
+      ]
+    }
+  },
+  "metadata": {
+    "version": "2.0.0",
+    "description": "Enhanced user browsing patterns with behavioral profiles and weighted site selection",
+    "total_profiles": 5,
+    "total_categories": 8,
+    "last_updated": "2024-01-XX",
+    "source": "Redesigned for realistic human browsing patterns with behavioral modeling"
+  }
+} 

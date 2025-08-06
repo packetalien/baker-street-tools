@@ -1,0 +1,26 @@
+# Baker Street Labs - FakeNet API Requirements
+# Python dependencies for the API-driven DNS manipulation system
+
+# Web framework
+Flask==2.3.3
+Flask-CORS==4.0.0
+Flask-Limiter==3.5.0
+
+# DNS manipulation
+dnspython==2.4.2
+
+# Caching and session management
+redis==5.0.1
+
+# Configuration and serialization
+PyYAML==6.0.1
+
+# Security
+Werkzeug==2.3.7
+
+# Development and debugging
+python-dotenv==1.0.0
+
+# Additional utilities
+requests==2.31.0
+urllib3==2.0.7 

@@ -1,0 +1,373 @@
+# Baker Street Tools - Service Map
+# Comprehensive mapping of all services, ports, and domains in the Baker Street Labs cyber range
+
+version: "1.0"
+last_updated: "2025-08-04"
+description: "Service map for Baker Street Labs cyber range infrastructure"
+
+# Infrastructure Overview
+infrastructure:
+  primary_server: "172.16.254.103"
+  domain_base: "bakerstreet.local"
+  ca_domains:
+    - "argyle.local"
+    - "bakerstreet.local"
+  
+  # Current Services Status
+  current_services:
+    mythic_c2:
+      status: "running"
+      port: 3000
+      description: "Mythic C2 Framework"
+      containers:
+        - mythic_server
+        - mythic_react
+        - mythic_nginx
+        - mythic_postgres
+        - mythic_rabbitmq
+        - mythic_graphql
+        - mythic_jupyter
+        - mythic_documentation
+    
+    elastic_stack:
+      status: "partial"
+      description: "Elasticsearch, Logstash, Kibana"
+      containers:
+        - elasticsearch:9200
+        - logstash:5000,5044,9600
+        - kibana:5601 (failed)
+    
+    argyle_detective_agency:
+      status: "not_deployed"
+      planned_port: 3001
+      description: "Victorian-themed detective agency website"
+      domain: "argyle.local"
+
+# Planned Services Architecture
+planned_services:
+  
+  # Certificate Authorities
+  certificate_authorities:
+    argyle_ca:
+      domain: "argyle.local"
+      port: 8443
+      description: "Argyle Detective Agency CA"
+      purpose: "SSL/TLS certificates for argyle.local services"
+      features:
+        - "Multi-tier CA hierarchy"
+        - "Certificate lifecycle management"
+        - "CRL and OCSP responder"
+        - "Certificate transparency logging"
+    
+    bakerstreet_ca:
+      domain: "bakerstreet.local"
+      port: 8443
+      description: "Baker Street Detectives CA"
+      purpose: "SSL/TLS certificates for bakerstreet.local services"
+      features:
+        - "Multi-tier CA hierarchy"
+        - "Certificate lifecycle management"
+        - "CRL and OCSP responder"
+        - "Certificate transparency logging"
+
+  # Email Systems
+  email_services:
+    argyle_email:
+      domain: "argyle.local"
+      ports:
+        smtp: 587
+        imap: 993
+        pop3: 995
+        webmail: 8080
+      description: "Argyle Detective Agency Email System"
+      features:
+        - "Webmail interface"
+        - "SMTP/IMAP/POP3"
+        - "SSL/TLS encryption"
+        - "Spam filtering"
+        - "Virus scanning"
+    
+    bakerstreet_email:
+      domain: "bakerstreet.local"
+      ports:
+        smtp: 587
+        imap: 993
+        pop3: 995
+        webmail: 8081
+      description: "Baker Street Detectives Email System"
+      features:
+        - "Webmail interface"
+        - "SMTP/IMAP/POP3"
+        - "SSL/TLS encryption"
+        - "Spam filtering"
+        - "Virus scanning"
+
+  # Web Applications
+  web_applications:
+    argyle_website:
+      domain: "argyle.local"
+      port: 3001
+      description: "Argyle Detective Agency Website"
+      features:
+        - "Victorian newspaper theme"
+        - "Academic research warning"
+        - "Fake detective services"
+        - "Contact forms"
+        - "Elastic Stack monitoring"
+    
+    bakerstreet_website:
+      domain: "bakerstreet.local"
+      port: 3002
+      description: "Baker Street Detectives Website"
+      features:
+        - "Sherlock Holmes theme"
+        - "Vulnerability scanning services"
+        - "OpenVAS integration"
+        - "Nmap scanning"
+        - "Security consulting"
+
+  # Security Tools
+  security_tools:
+    openvas:
+      domain: "bakerstreet.local"
+      port: 9392
+      description: "OpenVAS Vulnerability Scanner"
+      features:
+        - "Vulnerability scanning"
+        - "Web interface"
+        - "Report generation"
+        - "Integration with bakerstreet.local"
+    
+    nmap:
+      domain: "bakerstreet.local"
+      port: 3003
+      description: "Nmap Web Interface"
+      features:
+        - "Network scanning"
+        - "Port discovery"
+        - "Service enumeration"
+        - "Integration with bakerstreet.local"
+
+  # AI/ML Services
+  ai_services:
+    ollama:
+      domain: "bakerstreet.local"
+      port: 11434
+      description: "Ollama AI Model Server"
+      features:
+        - "Local AI model hosting"
+        - "Multiple model support"
+        - "API access"
+        - "Integration with cyber range tools"
+    
+    open_webui:
+      domain: "bakerstreet.local"
+      port: 3004
+      description: "Open WebUI for Ollama"
+      features:
+        - "Web interface for Ollama"
+        - "Chat interface"
+        - "Model management"
+        - "Integration with cyber range"
+
+  # Monitoring and Analytics
+  monitoring:
+    elasticsearch:
+      domain: "bakerstreet.local"
+      port: 9200
+      status: "running"
+      description: "Elasticsearch for logging and analytics"
+    
+    kibana:
+      domain: "bakerstreet.local"
+      port: 5601
+      status: "failed"
+      description: "Kibana for data visualization"
+    
+    prometheus:
+      domain: "bakerstreet.local"
+      port: 9090
+      description: "Prometheus metrics collection"
+    
+    grafana:
+      domain: "bakerstreet.local"
+      port: 3005
+      description: "Grafana dashboards"
+
+# Port Allocation Strategy
+port_allocation:
+  strategy: "avoid_conflicts"
+  reserved_ports:
+    - 3000  # Mythic C2 (existing)
+    - 7000  # Mythic server range
+    - 7443  # Mythic nginx
+  
+  new_services:
+    - 3001  # Argyle website
+    - 3002  # Baker Street website
+    - 3003  # Nmap web interface
+    - 3004  # Open WebUI
+    - 3005  # Grafana
+    - 8080  # Argyle webmail
+    - 8081  # Baker Street webmail
+    - 8443  # CA services
+    - 9392  # OpenVAS
+    - 11434  # Ollama
+
+# Domain Strategy
+domain_strategy:
+  primary_domains:
+    argyle.local:
+      purpose: "Moriarty's network - fake detective agency"
+      services:
+        - "CA services"
+        - "Email system"
+        - "Website"
+        - "Victorian-themed content"
+    
+    bakerstreet.local:
+      purpose: "Sherlock's network - legitimate security services"
+      services:
+        - "CA services"
+        - "Email system"
+        - "Website"
+        - "Security tools"
+        - "AI services"
+
+# Deployment Phases
+deployment_phases:
+  phase_1_foundation:
+    priority: "high"
+    timeframe: "Week 1"
+    services:
+      - "argyle_ca"
+      - "bakerstreet_ca"
+      - "argyle_website"
+      - "bakerstreet_website"
+    description: "Establish CA infrastructure and basic websites"
+  
+  phase_2_email_systems:
+    priority: "high"
+    timeframe: "Week 2"
+    services:
+      - "argyle_email"
+      - "bakerstreet_email"
+    description: "Deploy email systems with SSL/TLS"
+  
+  phase_3_security_tools:
+    priority: "medium"
+    timeframe: "Week 3"
+    services:
+      - "openvas"
+      - "nmap"
+    description: "Deploy vulnerability scanning tools"
+  
+  phase_4_ai_services:
+    priority: "medium"
+    timeframe: "Week 4"
+    services:
+      - "ollama"
+      - "open_webui"
+    description: "Deploy AI/ML services"
+  
+  phase_5_monitoring:
+    priority: "low"
+    timeframe: "Week 5"
+    services:
+      - "prometheus"
+      - "grafana"
+    description: "Deploy comprehensive monitoring"
+
+# Integration Points
+integration_points:
+  elastic_stack:
+    services:
+      - "argyle_website"
+      - "bakerstreet_website"
+      - "openvas"
+      - "nmap"
+    purpose: "Centralized logging and monitoring"
+  
+  certificate_authorities:
+    services:
+      - "argyle_email"
+      - "bakerstreet_email"
+      - "argyle_website"
+      - "bakerstreet_website"
+    purpose: "SSL/TLS certificate management"
+  
+  ai_services:
+    services:
+      - "bakerstreet_website"
+      - "openvas"
+      - "nmap"
+    purpose: "AI-powered security analysis"
+
+# Security Considerations
+security_considerations:
+  network_segmentation:
+    - "argyle.local: Isolated network for fake services"
+    - "bakerstreet.local: Secure network for legitimate tools"
+  
+  ssl_tls:
+    - "All web services use SSL/TLS"
+    - "Email services use SSL/TLS"
+    - "CA services provide certificates"
+  
+  access_control:
+    - "Role-based access control"
+    - "Network policies"
+    - "Service mesh security"
+
+# Documentation Requirements
+documentation:
+  required_docs:
+    - "Service deployment guides"
+    - "CA setup and management"
+    - "Email system configuration"
+    - "Security tool integration"
+    - "AI service deployment"
+    - "Monitoring setup"
+    - "Troubleshooting guides"
+  
+  ai_informed_changes:
+    - "All changes documented in YAML"
+    - "Service map updated automatically"
+    - "Configuration changes tracked"
+    - "Deployment logs maintained"
+
+# Legacy Assessment
+legacy_assessment:
+  current_tools:
+    mythic_c2:
+      status: "active"
+      recommendation: "Keep and integrate"
+    
+    elastic_stack:
+      status: "partial"
+      recommendation: "Fix and expand"
+  
+  deprecated_tools:
+    - "None identified"
+  
+  migration_plan:
+    - "Phase 1: Fix existing services"
+    - "Phase 2: Deploy new services"
+    - "Phase 3: Integrate all services"
+    - "Phase 4: Optimize and scale"
+
+# Success Metrics
+success_metrics:
+  technical:
+    - "All services deployed and running"
+    - "SSL/TLS certificates working"
+    - "Email systems functional"
+    - "Security tools operational"
+    - "AI services accessible"
+  
+  operational:
+    - "Zero port conflicts"
+    - "All domains resolving"
+    - "Services communicating properly"
+    - "Monitoring working"
+    - "Documentation complete" 

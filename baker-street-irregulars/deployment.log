@@ -1,0 +1,39 @@
+2025-08-04 09:08:31,439 - INFO - Baker Street Integration Deployment
+2025-08-04 09:08:31,439 - INFO - ===================================
+2025-08-04 09:08:31,440 - INFO - === Checking Server Environment ===
+2025-08-04 09:08:31,440 - INFO - Executing: Python 3 availability
+2025-08-04 09:08:31,870 - INFO - Executing: PyYAML availability
+2025-08-04 09:08:32,788 - INFO - Executing: Directory contents
+2025-08-04 09:08:33,028 - INFO - Executing: Current working directory
+2025-08-04 09:08:33,398 - INFO - === Deploying Integration Files ===
+2025-08-04 09:08:33,399 - INFO - Executing: Create playbooks directory
+2025-08-04 09:08:33,669 - INFO - Deploying C:\Users\Richard\mothership\baker-street-tools\baker-street-irregulars\integration_prototype.py to /home/packetmonk/baker-street-irregulars/integration_prototype.py
+2025-08-04 09:08:34,015 - INFO - Deploying C:\Users\Richard\mothership\baker-street-tools\baker-street-irregulars\test_integration_demo.py to /home/packetmonk/baker-street-irregulars/test_integration_demo.py
+2025-08-04 09:08:34,310 - INFO - Deploying C:\Users\Richard\mothership\baker-street-tools\baker-street-irregulars\changes.yaml to /home/packetmonk/baker-street-irregulars/changes.yaml
+2025-08-04 09:08:34,587 - INFO - Deploying C:\Users\Richard\mothership\baker-street-tools\baker-street-irregulars\playbooks\enhanced-corporate-network-playbook.yaml to /home/packetmonk/baker-street-irregulars/playbooks/enhanced-corporate-network-playbook.yaml
+2025-08-04 09:08:34,862 - ERROR - Integration file deployment failed
+2025-08-04 09:10:20,778 - INFO - Baker Street Integration Deployment
+2025-08-04 09:10:20,779 - INFO - ===================================
+2025-08-04 09:10:20,779 - INFO - === Checking Server Environment ===
+2025-08-04 09:10:20,779 - INFO - Executing: Python 3 availability
+2025-08-04 09:10:21,090 - INFO - [SUCCESS] Python 3 availability
+2025-08-04 09:10:21,090 - INFO - Executing: PyYAML availability
+2025-08-04 09:10:21,770 - INFO - [SUCCESS] PyYAML availability
+2025-08-04 09:10:21,770 - INFO - Executing: Directory contents
+2025-08-04 09:10:22,034 - INFO - [SUCCESS] Directory contents
+2025-08-04 09:10:22,035 - INFO - Executing: Current working directory
+2025-08-04 09:10:22,394 - INFO - [SUCCESS] Current working directory
+2025-08-04 09:10:22,394 - INFO - === Deploying Integration Files ===
+2025-08-04 09:10:22,395 - INFO - Executing: Create playbooks directory
+2025-08-04 09:10:22,669 - INFO - [SUCCESS] Create playbooks directory
+2025-08-04 09:10:22,670 - WARNING - [WARNING] Local file not found: C:\Users\Richard\mothership\baker-street-tools\baker-street-irregulars\integration_analysis.md
+2025-08-04 09:10:22,670 - INFO - Deploying C:\Users\Richard\mothership\baker-street-tools\baker-street-irregulars\integration_prototype.py to /home/packetmonk/baker-street-irregulars/integration_prototype.py
+2025-08-04 09:10:22,943 - INFO - [SUCCESS] Deployed C:\Users\Richard\mothership\baker-street-tools\baker-street-irregulars\integration_prototype.py
+2025-08-04 09:10:22,944 - INFO - Deploying C:\Users\Richard\mothership\baker-street-tools\baker-street-irregulars\test_integration_demo.py to /home/packetmonk/baker-street-irregulars/test_integration_demo.py
+2025-08-04 09:10:23,225 - INFO - [SUCCESS] Deployed C:\Users\Richard\mothership\baker-street-tools\baker-street-irregulars\test_integration_demo.py
+2025-08-04 09:10:23,226 - WARNING - [WARNING] Local file not found: C:\Users\Richard\mothership\baker-street-tools\baker-street-irregulars\integration_summary.md
+2025-08-04 09:10:23,227 - INFO - Deploying C:\Users\Richard\mothership\baker-street-tools\baker-street-irregulars\changes.yaml to /home/packetmonk/baker-street-irregulars/changes.yaml
+2025-08-04 09:10:23,502 - INFO - [SUCCESS] Deployed C:\Users\Richard\mothership\baker-street-tools\baker-street-irregulars\changes.yaml
+2025-08-04 09:10:23,503 - INFO - Deploying C:\Users\Richard\mothership\baker-street-tools\baker-street-irregulars\playbooks\enhanced-corporate-network-playbook.yaml to /home/packetmonk/baker-street-irregulars/playbooks/enhanced-corporate-network-playbook.yaml
+2025-08-04 09:10:23,796 - INFO - [SUCCESS] Deployed C:\Users\Richard\mothership\baker-street-tools\baker-street-irregulars\playbooks\enhanced-corporate-network-playbook.yaml
+2025-08-04 09:10:23,797 - ERROR - Integration file deployment failed
